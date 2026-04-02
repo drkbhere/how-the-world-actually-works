@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Not all sponsored content is fake, not all genuine content is real — and knowing the difference is a skill worth having.">
+  <title>Ch 13: That influencer actually uses the product. Sometimes. — How the World Actually Works</title>
+  <!-- Open Graph / Social Share -->
+  <meta property="og:title" content="That influencer actually uses the product. Sometimes.">
+  <meta property="og:description" content="Not all sponsored content is fake, not all genuine content is real — and knowing the difference is a skill worth having.">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="How the World Actually Works">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="That influencer actually uses the product. Sometimes.">
+  <meta name="twitter:description" content="Not all sponsored content is fake, not all genuine content is real — and knowing the difference is a skill worth having.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
+  <style>
+    /* =============================================
+       CSS CUSTOM PROPERTIES
+    ============================================= */
+    :root {
+      --bg:          #faf9f7;
+      --text:        #1a1a1a;
+      --accent:      #c41e3a;
+      --secondary:   #0F3460;
+      --muted:       #6b6560;
+      --border:      #e0ddd8;
+      --card-bg:     #ffffff;
+
+      /* Card accent left-borders */
+      --card-reveal-border:       #c41e3a;
+      --card-try-bg:              #E8F5E9;
+      --card-try-border:          #2d6a4f;
+      --card-try-label:           #2d6a4f;
+      --card-misconception-bg:    #FFF3E0;
+      --card-misconception-border:#b8860b;
+      --card-misconception-label: #b8860b;
+      --card-comedy-bg:           #F3E5F5;
+      --card-comedy-border:       #7b1fa2;
+      --card-comedy-label:        #7b1fa2;
+      --card-takeaway-bg:         #E3F2FD;
+      --card-takeaway-text:       #c41e3a;
+
+      /* Layout */
+      --content-width: 640px;
+      --header-height: 48px;
+
+      /* Typography */
+      --font-body:    'Source Serif 4', Georgia, serif;
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-ui:      system-ui, -apple-system, sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --bg:          #1a1a1a;
+      --text:        #e0e0e0;
+      --muted:       #a09a94;
+      --border:      #333330;
+      --card-bg:     #242424;
+
+      /* Darken cards slightly in dark mode */
+      --card-try-bg:              #1a2e1c;
+      --card-misconception-bg:    #2a220e;
+      --card-comedy-bg:           #22102a;
+      --card-takeaway-bg:         #0e1f30;
+    }
+
+    /* =============================================
+       RESET & BASE
+    ============================================= */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      font-size: 18px;
+      scroll-behavior: smooth;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      line-height: 1.8;
+      min-height: 100vh;
+      transition: background-color 0.2s ease, color 0.2s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =============================================
+       PROGRESS BAR
+    ============================================= */
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: var(--accent);
+      z-index: 1000;
+      transition: width 0.1s linear;
+    }
+
+    /* =============================================
+       STICKY HEADER
+    ============================================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      height: var(--header-height);
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      z-index: 100;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .header-title {
+      font-family: var(--font-ui);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: calc(100% - 96px);
+      letter-spacing: 0.01em;
+    }
+
+    .header-title span.chapter-label {
+      color: var(--accent);
+      font-weight: 600;
+      margin-right: 6px;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text);
+      padding: 8px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease, color 0.15s ease;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .icon-btn:hover, .icon-btn:focus-visible {
+      background: var(--border);
+      outline: none;
+    }
+
+    .icon-btn svg {
+      width: 20px;
+      height: 20px;
+      display: block;
+    }
+
+    /* =============================================
+       MAIN LAYOUT
+    ============================================= */
+    main {
+      max-width: var(--content-width);
+      margin: 0 auto;
+      padding: 32px 20px 60px;
+    }
+
+    @media (min-width: 680px) {
+      main { padding: 40px 40px 80px; }
+    }
+
+    /* =============================================
+       CHAPTER HEADER
+    ============================================= */
+    .chapter-header {
+      margin-bottom: 40px;
+    }
+
+    .part-label {
+      font-family: var(--font-ui);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--secondary);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .chapter-number {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .chapter-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 5vw, 2.8rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+
+    .chapter-teaser {
+      font-family: var(--font-body);
+      font-size: 1.1rem;
+      font-style: italic;
+      color: var(--muted);
+      line-height: 1.6;
+      border-left: 3px solid var(--accent);
+      padding-left: 16px;
+      margin-top: 16px;
+    }
+
+    /* =============================================
+       CHAPTER CONTENT — PROSE
+    ============================================= */
+    .chapter-content p {
+      margin-bottom: 1.4em;
+    }
+
+    .chapter-content h2 {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--text);
+      margin: 2em 0 0.6em;
+      line-height: 1.2;
+    }
+
+    .chapter-content h3 {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--secondary);
+      margin: 1.6em 0 0.5em;
+      line-height: 1.3;
+    }
+
+    .chapter-content strong { font-weight: 700; }
+    .chapter-content em { font-style: italic; }
+
+    .chapter-content a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-decoration-color: transparent;
+      text-underline-offset: 3px;
+      transition: text-decoration-color 0.15s ease;
+    }
+
+    .chapter-content a:hover {
+      text-decoration-color: var(--accent);
+    }
+
+    .chapter-content ul, .chapter-content ol {
+      margin: 0 0 1.4em 1.5em;
+    }
+
+    .chapter-content li {
+      margin-bottom: 0.4em;
+    }
+
+    .chapter-content blockquote {
+      border-left: 3px solid var(--border);
+      padding: 8px 0 8px 20px;
+      margin: 1.4em 0;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    /* =============================================
+       CARDS
+    ============================================= */
+    .card {
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 24px;
+      border-left: 4px solid var(--border);
+      background: var(--card-bg);
+      transition: background-color 0.2s ease;
+    }
+
+    .card-label {
+      display: block;
+      font-family: var(--font-ui);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    /* --- Reveal Card --- */
+    .card-reveal {
+      border-left-color: var(--card-reveal-border);
+      background: var(--card-bg);
+    }
+
+    .card-reveal .card-label {
+      color: var(--accent);
+    }
+
+    /* --- Try This Card --- */
+    .card-try {
+      border-left-color: var(--card-try-border);
+      background: var(--card-try-bg);
+    }
+
+    .card-try .card-label {
+      color: var(--card-try-label);
+    }
+
+    /* --- Misconception Card --- */
+    .card-misconception {
+      border-left-color: var(--card-misconception-border);
+      background: var(--card-misconception-bg);
+    }
+
+    .card-misconception .card-label {
+      color: var(--card-misconception-label);
+    }
+
+    .misconception-quote {
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--text);
+      margin-bottom: 12px;
+      line-height: 1.6;
+    }
+
+    .reveal-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-ui);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--card-misconception-label);
+      cursor: pointer;
+      background: none;
+      border: 1px solid var(--card-misconception-border);
+      border-radius: 6px;
+      padding: 6px 12px;
+      margin-top: 4px;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      transition: background 0.15s ease;
+      user-select: none;
+    }
+
+    .reveal-trigger:hover, .reveal-trigger:focus-visible {
+      background: rgba(184, 134, 11, 0.1);
+      outline: none;
+    }
+
+    .reveal-trigger .reveal-icon {
+      transition: transform 0.2s ease;
+      display: inline-block;
+    }
+
+    .reveal-trigger[aria-expanded="true"] .reveal-icon {
+      transform: rotate(180deg);
+    }
+
+    .reveal-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, opacity 0.3s ease, margin-top 0.3s ease;
+      opacity: 0;
+      margin-top: 0;
+    }
+
+    .reveal-answer.open {
+      max-height: 800px;
+      opacity: 1;
+      margin-top: 14px;
+    }
+
+    .reveal-answer p:last-child { margin-bottom: 0; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-answer { transition: none; }
+    }
+
+    /* --- Comedy Card --- */
+    .card-comedy {
+      border-left-color: var(--card-comedy-border);
+      background: var(--card-comedy-bg);
+    }
+
+    .card-comedy .card-label {
+      color: var(--card-comedy-label);
+    }
+
+    /* --- Takeaway Card --- */
+    .card-takeaway {
+      border-left-color: var(--accent);
+      background: var(--card-takeaway-bg);
+    }
+
+    .card-takeaway .card-label {
+      color: var(--card-takeaway-text);
+    }
+
+    .card-takeaway ul {
+      margin: 0 0 0 1.2em;
+    }
+
+    .card-takeaway li {
+      margin-bottom: 0.5em;
+      font-weight: 500;
+    }
+
+    /* =============================================
+       SCROLL REVEAL
+    ============================================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+
+    /* =============================================
+       CHAPTER NAVIGATION (PREV/NEXT)
+    ============================================= */
+    .chapter-nav {
+      display: flex;
+      gap: 16px;
+      margin-top: 56px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+    }
+
+    .nav-btn {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 16px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.15s ease, background 0.15s ease;
+      min-width: 0;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .nav-btn:hover, .nav-btn:focus-visible {
+      border-color: var(--accent);
+      background: var(--bg);
+      outline: none;
+    }
+
+    .nav-btn.nav-next {
+      text-align: right;
+    }
+
+    .nav-btn.nav-placeholder {
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .nav-direction {
+      font-family: var(--font-ui);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .nav-title {
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.4;
+    }
+
+    /* =============================================
+       HAMBURGER NAVIGATION OVERLAY
+    ============================================= */
+    #nav-overlay {
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      z-index: 500;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      transform: translateX(100%);
+      transition: transform 0.3s ease;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    #nav-overlay.open {
+      transform: translateX(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #nav-overlay { transition: none; }
+    }
+
+    .nav-overlay-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      background: var(--bg);
+      z-index: 10;
+    }
+
+    .nav-overlay-book-title {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .nav-overlay-content {
+      padding: 24px 20px 60px;
+      max-width: var(--content-width);
+      margin: 0 auto;
+    }
+
+    .nav-part-heading {
+      font-family: var(--font-ui);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--secondary);
+      margin: 28px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-part-heading:first-child {
+      margin-top: 4px;
+    }
+
+    .nav-chapter-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .nav-chapter-item a {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      padding: 10px 12px;
+      text-decoration: none;
+      color: var(--text);
+      border-radius: 8px;
+      transition: background 0.15s ease;
+      line-height: 1.4;
+    }
+
+    .nav-chapter-item a:hover {
+      background: var(--border);
+    }
+
+    .nav-chapter-item.current a {
+      background: rgba(196, 30, 58, 0.08);
+    }
+
+    .nav-ch-num {
+      font-family: var(--font-ui);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      min-width: 24px;
+      flex-shrink: 0;
+    }
+
+    .nav-ch-title {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      line-height: 1.4;
+    }
+
+    .nav-chapter-item.current .nav-ch-num {
+      color: var(--accent);
+    }
+
+    .current-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+      margin-left: auto;
+      flex-shrink: 0;
+      align-self: center;
+    }
+
+    /* =============================================
+       UTILITY
+    ============================================= */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* =============================================
+       FOOTER
+    ============================================= */
+    .site-footer {
+      text-align: center;
+      padding: 24px 20px;
+      font-family: var(--font-ui);
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      margin-top: 20px;
+    }
+
+    .site-footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* =============================================
+       RESPONSIVE TWEAKS
+    ============================================= */
+    @media (max-width: 360px) {
+      :root { font-size: 16px; }
+      .chapter-title { font-size: 1.6rem; }
+    }
+
+    @media (min-width: 768px) {
+      .chapter-title { font-size: 2.8rem; }
+      .nav-overlay-content { padding: 32px 40px 80px; }
+    }
+
+    /* =============================================
+       OBSERVATION JOURNAL CARD
+    ============================================= */
+    .card-journal {
+      background: #f0ede8;
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 24px;
+      margin: 40px 0 24px;
+    }
+
+    [data-theme="dark"] .card-journal {
+      background: #2a2520;
+    }
+
+    .card-journal .journal-heading {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .card-journal .journal-subtext {
+      font-family: var(--font-ui);
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+
+    .journal-textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: var(--text);
+      background: var(--card-bg);
+      resize: vertical;
+      transition: border-color 0.15s ease, background 0.15s ease;
+      display: block;
+    }
+
+    .journal-textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .journal-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .journal-save-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 18px;
+      font-family: var(--font-ui);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      transition: opacity 0.15s ease;
+    }
+
+    .journal-save-btn:hover {
+      opacity: 0.88;
+    }
+
+    .journal-save-feedback {
+      font-family: var(--font-ui);
+      font-size: 13px;
+      color: var(--card-try-label);
+      display: none;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .journal-save-feedback.visible {
+      display: flex;
+    }
+
+    .journal-prefill-note {
+      font-family: var(--font-ui);
+      font-size: 12px;
+      color: var(--muted);
+      font-style: italic;
+      display: none;
+    }
+
+    .journal-prefill-note.visible {
+      display: block;
+    }
+
+    .journal-count {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-family: var(--font-ui);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* =============================================
+       SHARE BUTTON
+    ============================================= */
+    .share-row {
+      display: flex;
+      justify-content: flex-end;
+      margin: 0 0 8px;
+    }
+
+    .share-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-family: var(--font-ui);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+    }
+
+    .share-btn:hover, .share-btn:focus-visible {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(196,30,58,0.04);
+      outline: none;
+    }
+
+    .share-btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .share-feedback {
+      font-family: var(--font-ui);
+      font-size: 12px;
+      color: var(--card-try-label);
+      margin-left: 8px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .share-feedback.visible {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Progress Bar -->
+  <div id="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Reading progress"></div>
+
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="header-title">
+      <span class="chapter-label">Ch 13</span>That influencer actually uses the product. Sometimes.
+    </div>
+    <div class="header-controls">
+      <!-- Dark mode toggle -->
+      <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <!-- Sun icon (shown in dark mode) -->
+        <svg id="icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none" aria-hidden="true">
+          <circle cx="12" cy="12" r="5"/>
+          <line x1="12" y1="1" x2="12" y2="3"/>
+          <line x1="12" y1="21" x2="12" y2="23"/>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+          <line x1="1" y1="12" x2="3" y2="12"/>
+          <line x1="21" y1="12" x2="23" y2="12"/>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+        <!-- Moon icon (shown in light mode) -->
+        <svg id="icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+      <!-- Hamburger -->
+      <button class="icon-btn" id="menu-open" aria-label="Open chapter menu" aria-expanded="false" aria-controls="nav-overlay">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Navigation Overlay -->
+  <nav id="nav-overlay" aria-label="Chapter navigation" aria-hidden="true">
+    <div class="nav-overlay-header">
+      <span class="nav-overlay-book-title">How the World Actually Works</span>
+      <button class="icon-btn" id="menu-close" aria-label="Close chapter menu">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <div class="nav-overlay-content">
+      <h3 class="nav-part-heading">The Upgrade You Didn't Notice</h3>
+<ul class="nav-chapter-list">
+<li class="nav-chapter-item"><a href="ch01.html"><span class="nav-ch-num">1</span><span class="nav-ch-title">Your life is better than a king's. Here's why.</span></a></li>
+<li class="nav-chapter-item"><a href="ch02.html"><span class="nav-ch-num">2</span><span class="nav-ch-title">How a water purifier salesman changed India.</span></a></li>
+<li class="nav-chapter-item"><a href="ch03.html"><span class="nav-ch-num">3</span><span class="nav-ch-title">The ₹1,500 smartphone that connected 750 million people.</span></a></li>
+<li class="nav-chapter-item"><a href="ch04.html"><span class="nav-ch-num">4</span><span class="nav-ch-title">Why your grandmother's chai stall accepts UPI.</span></a></li>
+<li class="nav-chapter-item"><a href="ch05.html"><span class="nav-ch-num">5</span><span class="nav-ch-title">The most important marketing framework fits in one sentence.</span></a></li>
+</ul>
+<h3 class="nav-part-heading">How You Choose (And Why It Feels Like Your Idea)</h3>
+<ul class="nav-chapter-list">
+<li class="nav-chapter-item"><a href="ch06.html"><span class="nav-ch-num">6</span><span class="nav-ch-title">You didn't choose that phone. You were positioned into it.</span></a></li>
+<li class="nav-chapter-item"><a href="ch07.html"><span class="nav-ch-num">7</span><span class="nav-ch-title">The price was never ₹999.</span></a></li>
+<li class="nav-chapter-item"><a href="ch08.html"><span class="nav-ch-num">8</span><span class="nav-ch-title">Why “limited edition” works even when you know it's a trick.</span></a></li>
+<li class="nav-chapter-item"><a href="ch09.html"><span class="nav-ch-num">9</span><span class="nav-ch-title">The rating you trusted was written by someone like you.</span></a></li>
+<li class="nav-chapter-item"><a href="ch10.html"><span class="nav-ch-num">10</span><span class="nav-ch-title">You bought the experience, not the product.</span></a></li>
+</ul>
+<h3 class="nav-part-heading">The System Behind the Screen</h3>
+<ul class="nav-chapter-list">
+<li class="nav-chapter-item"><a href="ch11.html"><span class="nav-ch-num">11</span><span class="nav-ch-title">Someone figured out you'd be hungry at 8 PM.</span></a></li>
+<li class="nav-chapter-item"><a href="ch12.html"><span class="nav-ch-num">12</span><span class="nav-ch-title">The search result that costs ₹14 per click.</span></a></li>
+<li class="nav-chapter-item current"><a href="ch13.html"><span class="nav-ch-num">13</span><span class="nav-ch-title">That influencer actually uses the product. Sometimes.</span><span class="current-dot" aria-hidden="true"></span></a></li>
+<li class="nav-chapter-item"><a href="ch14.html"><span class="nav-ch-num">14</span><span class="nav-ch-title">The email you ignore has the highest ROI in marketing.</span></a></li>
+<li class="nav-chapter-item"><a href="ch15.html"><span class="nav-ch-num">15</span><span class="nav-ch-title">Your feed is a curated store, not a public square.</span></a></li>
+</ul>
+<h3 class="nav-part-heading">The Maths That Makes It Work</h3>
+<ul class="nav-chapter-list">
+<li class="nav-chapter-item"><a href="ch16.html"><span class="nav-ch-num">16</span><span class="nav-ch-title">You are worth ₹8,000 to Netflix. Maybe ₹2,500.</span></a></li>
+<li class="nav-chapter-item"><a href="ch17.html"><span class="nav-ch-num">17</span><span class="nav-ch-title">Why Zomato paid ₹200 to get you to order once.</span></a></li>
+<li class="nav-chapter-item"><a href="ch18.html"><span class="nav-ch-num">18</span><span class="nav-ch-title">The ₹200 discount when you try to cancel is not generosity.</span></a></li>
+<li class="nav-chapter-item"><a href="ch19.html"><span class="nav-ch-num">19</span><span class="nav-ch-title">How a coffee brand knows which channel found you.</span></a></li>
+<li class="nav-chapter-item"><a href="ch20.html"><span class="nav-ch-num">20</span><span class="nav-ch-title">The startup that spent ₹20,000 crore and disappeared.</span></a></li>
+</ul>
+<h3 class="nav-part-heading">The Frontier</h3>
+<ul class="nav-chapter-list">
+<li class="nav-chapter-item"><a href="ch21.html"><span class="nav-ch-num">21</span><span class="nav-ch-title">The AI that writes better ads than most humans.</span></a></li>
+<li class="nav-chapter-item"><a href="ch22.html"><span class="nav-ch-num">22</span><span class="nav-ch-title">Google answered your question. You never clicked.</span></a></li>
+<li class="nav-chapter-item"><a href="ch23.html"><span class="nav-ch-num">23</span><span class="nav-ch-title">Your phone didn't listen. The data was enough.</span></a></li>
+<li class="nav-chapter-item"><a href="ch24.html"><span class="nav-ch-num">24</span><span class="nav-ch-title">The dashboard that shows everything and explains nothing.</span></a></li>
+<li class="nav-chapter-item"><a href="ch25.html"><span class="nav-ch-num">25</span><span class="nav-ch-title">The 3-second rule: why half your experience is decided before you arrive.</span></a></li>
+</ul>
+<h3 class="nav-part-heading">Your Lens</h3>
+<ul class="nav-chapter-list">
+<li class="nav-chapter-item"><a href="ch26.html"><span class="nav-ch-num">26</span><span class="nav-ch-title">How to read your own media diet.</span></a></li>
+<li class="nav-chapter-item"><a href="ch27.html"><span class="nav-ch-num">27</span><span class="nav-ch-title">The 20 things most people get wrong about marketing.</span></a></li>
+<li class="nav-chapter-item"><a href="ch28.html"><span class="nav-ch-num">28</span><span class="nav-ch-title">How to tell good marketing from bad marketing.</span></a></li>
+<li class="nav-chapter-item"><a href="ch29.html"><span class="nav-ch-num">29</span><span class="nav-ch-title">The question that started modern advertising. And hasn't been answered.</span></a></li>
+<li class="nav-chapter-item"><a href="ch30.html"><span class="nav-ch-num">30</span><span class="nav-ch-title">What you see now that you couldn't see before.</span></a></li>
+</ul>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main id="main-content">
+    <!-- Chapter Header -->
+    <header class="chapter-header">
+      <span class="part-label">The System Behind the Screen</span>
+      <span class="chapter-number">Chapter 13</span>
+      <h1 class="chapter-title">That influencer actually uses the product. Sometimes.</h1>
+      <p class="chapter-teaser">Not all sponsored content is fake, not all genuine content is real — and knowing the difference is a skill worth having.</p>
+    </header>
+
+    <!-- Chapter Content injected here -->
+    <article class="chapter-content">
+      <p><em>Priya follows @skincare_by_riya, a creator from Nagpur with 42,000 followers who posts no-makeup selfies and honest reviews. Last month Riya posted about a cucumber face wash she seemed to genuinely love — Priya bought it that same evening. Three weeks later, scrolling back through the caption, she spots "#gifted" buried in the hashtags.</em></p>
+<p>The influencer industry in India is worth roughly ₹2,200 crore and growing fast. There are an estimated 80 million creators across Indian platforms — Instagram, YouTube, Moj, Josh, ShareChat — at every tier from mega-celebrities to people with 800 followers who review local restaurants in their city. Most people think of it as one thing: celebrities pretending to like products. The reality is messier, more interesting, and more varied than that.</p>
+<p>The first thing to understand is that influencer marketing is not a single category. It's a spectrum — and where someone sits on it tells you a lot about how their content works.</p>
+
+<div class="card card-reveal reveal"><span class="card-label">The Reveal</span><h2>The trust gradient</h2>
+<p>Marketers divide influencers into four rough tiers based on follower count, and each tier has a different economic logic and a different relationship with authenticity.</p>
+<p><strong>Nano-influencers</strong> (1,000–10,000 followers) are the smallest. They're often genuinely passionate about a niche — a skin-type-specific beauty routine, handmade jewellery from a specific craft tradition, cooking for diabetic family members. Their audience is tight and trusting because it's mostly people who actually know them or found them through a specific interest. Compensation at this tier is almost always free product — no cash. A skincare brand sends fifty face washes to fifty nano-influencers and asks for an honest post. These relationships are the closest thing the industry has to a genuine recommendation, partly because the influencer isn't financially dependent on the brand and partly because their audience will call them out immediately if they go off-brand.</p>
+<p><strong>Micro-influencers</strong> (10,000–100,000 followers) are where the economics start shifting. Riya with 42,000 followers is here. They might receive a combination of free product and a small fee — anywhere from ₹2,000 to ₹30,000 per post depending on niche and engagement rate. The relationship is still often relatively genuine; micro-influencers are usually protective of their credibility because it's the only thing keeping their audience engaged. But financial pressure starts to enter the picture. A brand paying ₹15,000 for a post expects a certain tone. The post might be honest, but it's no longer purely spontaneous.</p>
+<p><strong>Macro-influencers</strong> (100,000–1,000,000 followers) are professional creators. At this level, there are often agents, rate cards, and brand deal calendars. Compensation ranges from ₹50,000 to ₹5,00,000 per post depending on platform, niche, and engagement. The content is professional-grade — well-lit, scripted or at least planned, with a consistent brand aesthetic. Authenticity is possible but you'd be naïve to assume it's the default.</p>
+<p><strong>Mega-influencers and celebrities</strong> (1,000,000+ followers) operate in a completely different world. A top-tier Bollywood celebrity Instagram post can command ₹40 lakh or more. At these numbers, no one seriously believes the celebrity discovered this product themselves and felt compelled to share. It's advertising. Everyone knows it's advertising. The trust equation here isn't about personal credibility — it's about aspiration, association, and reach.</p>
+<p>The important thing to notice is that trust and follower count move in <em>opposite</em> directions. The more followers, the less personal the relationship and the more commercial the incentive. Riya at 42,000 followers is probably more genuinely enthusiastic about what she recommends than a Bollywood actor with 20 million followers — not because people become less honest as they grow, but because the financial stakes change everything about the relationship.</p></div>
+
+<div class="card card-try reveal"><span class="card-label">Try This</span><p>Find an influencer you actually follow. Look at their last ten posts. How many are sponsored (look for #ad, #gifted, #collab, or "paid partnership" labels — Instagram now shows these more prominently than before)? Of the sponsored posts, do they feel consistent with what the person usually posts? Now look at the engagement — do sponsored posts get fewer comments and likes? That ratio tells you something about how their audience is responding to the commercial content.</p></div>
+
+<p>Here's a nuance that often gets lost in both directions. Not all paid content is fake, and not all organic-looking content is genuine.</p>
+<p>Riya might have genuinely loved that face wash before the brand ever contacted her. Brands frequently reach out to people who've <em>already</em> posted organically about a product and offer to make it an ongoing relationship with compensation. The sequence matters: organic interest came first, commercial relationship followed. That post is simultaneously sponsored and sincere.</p>
+<p>Going the other way: you'll find plenty of posts with no hashtag disclosures at all where the person received product or payment without proper declaration. India's Advertising Standards Council of India (ASCI) updated its guidelines in 2021 to require clear disclosure of all material connections — free product, barter, gifting, and not just cash payments. Compliance is mixed. Some creators disclose religiously. Others bury the label in the thirteenth hashtag of a twenty-hashtag pile.</p>
+<p>The more useful skill isn't deciding whether influencers are "real" or "fake." It's developing pattern recognition for when content feels motivated versus when it feels spontaneous. A few signals: Does the creator post about products across wildly different categories in the same week (protein powder, accounting software, mattress, and a mutual fund — all "gifted")? Does the post have a personal story or just a bullet-point product description that reads like the brand brief? Does the person ever mention a downside, a thing they'd change, a caveat? Is there a discount code (which lets brands track conversions and suggests a commercial arrangement even without a disclosure)?</p>
+
+<div class="card card-misconception reveal"><span class="card-label">What Most People Get Wrong</span><div class="misconception-quote"><strong>"Influencer marketing is just celebrities pretending to like things."</strong></div><button class="reveal-trigger" aria-expanded="false" aria-controls="misconception-answer-1">See why this is wrong&nbsp;<span class="reveal-icon" aria-hidden="true">&#9660;</span></button><div class="reveal-answer" id="misconception-answer-1"><p>It's also a woman in Nagpur with 42,000 followers who genuinely has combination skin, actually tried twenty face washes in two years, and built an audience of people who trust her because she was honest about the ones that didn't work. The celebrity tier is real and it's genuinely just advertising with a personal face on it. But it's a fraction of the industry by volume. Most influencer marketing happens in the nano and micro tiers, where the economics are modest and the credibility is real enough to matter — if the creator chooses to protect it. Whether Riya's recommendation was genuine isn't a question about influencer marketing as a category. It's a question about Riya specifically. Look at her track record and you'll have a much better answer than any generalisation can give you.</p></div></div>
+
+<p>Priya bought the face wash. It turned out to be pretty good, actually — the cucumber thing was real. The "#gifted" tag meant the brand gave Riya the product for free, not that she was paid to say it worked. Whether that changes how Priya feels about the purchase depends on what she thinks she was buying in the first place. A recommendation from someone who independently spent ₹350 on a product? Or advice from someone who tried something that worked and told her audience about it, with a free product as the starting point?</p>
+<p>Both things can be true. That's the industry in a sentence.</p>
+
+<div class="card card-takeaway reveal"><span class="card-label">Takeaway</span><p class="takeaway-text">The influencer trust gradient runs inversely to follower count — nano and micro creators are usually the most credible, mega-celebrities are usually just advertising with a face on it, and the honest question to ask isn't "is this influencer real?" but "does this specific person protect their credibility?"</p></div>
+    </article>
+
+    <!-- Observation Journal -->
+    <div class="card-journal reveal"><h2 class="journal-heading">What did you notice?</h2><p class="journal-subtext">After reading this chapter, write one thing you observed in your own life. Your entries are saved on this device.</p><p class="journal-prefill-note" id="journal-prefill-note">Previously saved</p><textarea id="journal-textarea" class="journal-textarea" rows="3" placeholder="Write your observation here…" data-key="journal-ch13" aria-label="Observation journal"></textarea><div class="journal-actions"><button id="journal-save-btn" class="journal-save-btn"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>Save</button><span id="journal-save-feedback" class="journal-save-feedback"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Saved</span></div><div class="journal-count" id="journal-count"></div></div><div class="share-row"><button id="share-btn" class="share-btn" aria-label="Share this chapter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>Share this chapter</button><span id="share-feedback" class="share-feedback"></span></div>
+
+    <!-- Prev / Next Navigation -->
+    <nav class="chapter-nav" aria-label="Previous and next chapters">
+      <a href="ch12.html" class="nav-btn nav-prev"><span class="nav-direction">&#8592; Previous</span><span class="nav-title">The search result that costs ₹14 per click.</span></a>
+      <a href="ch14.html" class="nav-btn nav-next"><span class="nav-direction">Next &#8594;</span><span class="nav-title">The email you ignore has the highest ROI in marketing.</span></a>
+    </nav>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <em>How the World Actually Works</em> &mdash; Prof. Karthikeyan Balakumar, IIM Sirmaur &mdash; Free for students
+  </footer>
+
+  <script>
+    /* =============================================
+       PROGRESS BAR
+    ============================================= */
+    (function() {
+      const bar = document.getElementById('progress-bar');
+      function updateProgress() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+        bar.style.width = pct + '%';
+        bar.setAttribute('aria-valuenow', Math.round(pct));
+      }
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      updateProgress();
+    })();
+
+    /* =============================================
+       DARK MODE
+    ============================================= */
+    (function() {
+      const html = document.documentElement;
+      const btn  = document.getElementById('theme-toggle');
+      const sun  = document.getElementById('icon-sun');
+      const moon = document.getElementById('icon-moon');
+
+      function applyTheme(theme) {
+        html.setAttribute('data-theme', theme);
+        if (theme === 'dark') {
+          sun.style.display  = 'block';
+          moon.style.display = 'none';
+          btn.setAttribute('aria-label', 'Switch to light mode');
+        } else {
+          sun.style.display  = 'none';
+          moon.style.display = 'block';
+          btn.setAttribute('aria-label', 'Switch to dark mode');
+        }
+      }
+
+      // Load saved preference, fall back to system preference
+      const saved  = localStorage.getItem('theme');
+      const system = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      applyTheme(saved || system);
+
+      btn.addEventListener('click', function() {
+        const current = html.getAttribute('data-theme');
+        const next    = current === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+        localStorage.setItem('theme', next);
+      });
+
+      // Follow system changes if user hasn't manually set
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(e) {
+        if (!localStorage.getItem('theme')) {
+          applyTheme(e.matches ? 'dark' : 'light');
+        }
+      });
+    })();
+
+    /* =============================================
+       HAMBURGER MENU
+    ============================================= */
+    (function() {
+      const overlay   = document.getElementById('nav-overlay');
+      const openBtn   = document.getElementById('menu-open');
+      const closeBtn  = document.getElementById('menu-close');
+      let   lastFocus = null;
+
+      function openMenu() {
+        lastFocus = document.activeElement;
+        overlay.classList.add('open');
+        overlay.setAttribute('aria-hidden', 'false');
+        openBtn.setAttribute('aria-expanded', 'true');
+        document.body.style.overflow = 'hidden';
+        // Focus the close button
+        setTimeout(function() { closeBtn.focus(); }, 50);
+        // Trap focus
+        document.addEventListener('keydown', trapFocus);
+      }
+
+      function closeMenu() {
+        overlay.classList.remove('open');
+        overlay.setAttribute('aria-hidden', 'true');
+        openBtn.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+        document.removeEventListener('keydown', trapFocus);
+        if (lastFocus) { lastFocus.focus(); }
+      }
+
+      function trapFocus(e) {
+        if (e.key === 'Escape') { closeMenu(); return; }
+        if (e.key !== 'Tab') return;
+        const focusable = overlay.querySelectorAll(
+          'button, a[href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+        );
+        const first = focusable[0];
+        const last  = focusable[focusable.length - 1];
+        if (e.shiftKey) {
+          if (document.activeElement === first) { e.preventDefault(); last.focus(); }
+        } else {
+          if (document.activeElement === last)  { e.preventDefault(); first.focus(); }
+        }
+      }
+
+      openBtn.addEventListener('click', openMenu);
+      closeBtn.addEventListener('click', closeMenu);
+
+      // Close on backdrop click (clicking overlay bg outside content)
+      overlay.addEventListener('click', function(e) {
+        if (e.target === overlay) closeMenu();
+      });
+    })();
+
+    /* =============================================
+       MISCONCEPTION REVEAL
+    ============================================= */
+    (function() {
+      document.querySelectorAll('.reveal-trigger').forEach(function(trigger) {
+        const answerId = trigger.getAttribute('aria-controls');
+        const answer   = answerId ? document.getElementById(answerId) : trigger.nextElementSibling;
+
+        if (!answer) return;
+
+        trigger.addEventListener('click', function() {
+          const isOpen = answer.classList.contains('open');
+          answer.classList.toggle('open', !isOpen);
+          trigger.setAttribute('aria-expanded', String(!isOpen));
+          if (!isOpen) {
+            // Announce to screen readers
+            answer.removeAttribute('hidden');
+          }
+        });
+      });
+    })();
+
+    /* =============================================
+       OBSERVATION JOURNAL
+    ============================================= */
+    (function() {
+      var textarea     = document.getElementById('journal-textarea');
+      var saveBtn      = document.getElementById('journal-save-btn');
+      var feedback     = document.getElementById('journal-save-feedback');
+      var prefillNote  = document.getElementById('journal-prefill-note');
+      var countEl      = document.getElementById('journal-count');
+      var storageKey   = textarea ? textarea.getAttribute('data-key') : null;
+
+      if (!textarea || !saveBtn || !storageKey) return;
+
+      // Count total journal entries across all 30 chapters
+      function countEntries() {
+        var count = 0;
+        for (var i = 1; i <= 30; i++) {
+          var k = 'journal-ch' + String(i).padStart(2, '0');
+          if (localStorage.getItem(k)) count++;
+        }
+        return count;
+      }
+
+      function updateCount() {
+        if (countEl) {
+          countEl.textContent = "You've written " + countEntries() + "/30 entries";
+        }
+      }
+
+      // Pre-fill if saved entry exists
+      var saved = localStorage.getItem(storageKey);
+      if (saved) {
+        textarea.value = saved;
+        if (prefillNote) { prefillNote.classList.add('visible'); }
+      }
+      updateCount();
+
+      // Save on button click
+      saveBtn.addEventListener('click', function() {
+        var val = textarea.value.trim();
+        if (!val) return;
+        localStorage.setItem(storageKey, val);
+        if (feedback) {
+          feedback.classList.add('visible');
+          setTimeout(function() { feedback.classList.remove('visible'); }, 2500);
+        }
+        if (prefillNote) { prefillNote.classList.add('visible'); }
+        updateCount();
+      });
+    })();
+
+    /* =============================================
+       SHARE BUTTON
+    ============================================= */
+    (function() {
+      var shareBtn      = document.getElementById('share-btn');
+      var shareFeedback = document.getElementById('share-feedback');
+      if (!shareBtn) return;
+
+      shareBtn.addEventListener('click', function() {
+        var url   = window.location.href;
+        var title = document.title;
+
+        function showFeedback(msg) {
+          if (shareFeedback) {
+            shareFeedback.textContent = msg;
+            shareFeedback.classList.add('visible');
+            setTimeout(function() { shareFeedback.classList.remove('visible'); }, 2500);
+          }
+        }
+
+        if (navigator.share) {
+          navigator.share({ title: title, url: url }).catch(function() {});
+        } else if (navigator.clipboard) {
+          navigator.clipboard.writeText(url).then(function() {
+            showFeedback('Link copied!');
+          }).catch(function() {
+            showFeedback('Could not copy');
+          });
+        } else {
+          // Fallback: execCommand
+          var temp = document.createElement('input');
+          temp.value = url;
+          document.body.appendChild(temp);
+          temp.select();
+          try {
+            document.execCommand('copy');
+            showFeedback('Link copied!');
+          } catch(e) {
+            showFeedback('Copy the URL manually');
+          }
+          document.body.removeChild(temp);
+        }
+      });
+    })();
+
+    /* =============================================
+       SCROLL REVEAL — IntersectionObserver
+    ============================================= */
+    (function() {
+      // Respect reduced motion
+      var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReduced) {
+        document.querySelectorAll('.reveal').forEach(function(el) {
+          el.classList.add('visible');
+        });
+        return;
+      }
+
+      if (!('IntersectionObserver' in window)) {
+        // Fallback: make all visible
+        document.querySelectorAll('.reveal').forEach(function(el) {
+          el.classList.add('visible');
+        });
+        return;
+      }
+
+      var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.1,
+        rootMargin: '0px 0px -40px 0px'
+      });
+
+      document.querySelectorAll('.reveal').forEach(function(el) {
+        observer.observe(el);
+      });
+    })();
+  </script>
+
+</body>
+</html>

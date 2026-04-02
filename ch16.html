@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CLV sounds like one number. It's actually three very different ones.">
+  <title>Ch 16: You are worth ₹8,000 to Netflix. Maybe ₹2,500. — How the World Actually Works</title>
+  <!-- Open Graph / Social Share -->
+  <meta property="og:title" content="You are worth ₹8,000 to Netflix. Maybe ₹2,500.">
+  <meta property="og:description" content="CLV sounds like one number. It's actually three very different ones.">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="How the World Actually Works">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="You are worth ₹8,000 to Netflix. Maybe ₹2,500.">
+  <meta name="twitter:description" content="CLV sounds like one number. It's actually three very different ones.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
+  <style>
+    /* =============================================
+       CSS CUSTOM PROPERTIES
+    ============================================= */
+    :root {
+      --bg:          #faf9f7;
+      --text:        #1a1a1a;
+      --accent:      #c41e3a;
+      --secondary:   #0F3460;
+      --muted:       #6b6560;
+      --border:      #e0ddd8;
+      --card-bg:     #ffffff;
+
+      /* Card accent left-borders */
+      --card-reveal-border:       #c41e3a;
+      --card-try-bg:              #E8F5E9;
+      --card-try-border:          #2d6a4f;
+      --card-try-label:           #2d6a4f;
+      --card-misconception-bg:    #FFF3E0;
+      --card-misconception-border:#b8860b;
+      --card-misconception-label: #b8860b;
+      --card-comedy-bg:           #F3E5F5;
+      --card-comedy-border:       #7b1fa2;
+      --card-comedy-label:        #7b1fa2;
+      --card-takeaway-bg:         #E3F2FD;
+      --card-takeaway-text:       #c41e3a;
+
+      /* Layout */
+      --content-width: 640px;
+      --header-height: 48px;
+
+      /* Typography */
+      --font-body:    'Source Serif 4', Georgia, serif;
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-ui:      system-ui, -apple-system, sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --bg:          #1a1a1a;
+      --text:        #e0e0e0;
+      --muted:       #a09a94;
+      --border:      #333330;
+      --card-bg:     #242424;
+
+      /* Darken cards slightly in dark mode */
+      --card-try-bg:              #1a2e1c;
+      --card-misconception-bg:    #2a220e;
+      --card-comedy-bg:           #22102a;
+      --card-takeaway-bg:         #0e1f30;
+    }
+
+    /* =============================================
+       RESET & BASE
+    ============================================= */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      font-size: 18px;
+      scroll-behavior: smooth;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      line-height: 1.8;
+      min-height: 100vh;
+      transition: background-color 0.2s ease, color 0.2s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =============================================
+       PROGRESS BAR
+    ============================================= */
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: var(--accent);
+      z-index: 1000;
+      transition: width 0.1s linear;
+    }
+
+    /* =============================================
+       STICKY HEADER
+    ============================================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      height: var(--header-height);
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      z-index: 100;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .header-title {
+      font-family: var(--font-ui);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: calc(100% - 96px);
+      letter-spacing: 0.01em;
+    }
+
+    .header-title span.chapter-label {
+      color: var(--accent);
+      font-weight: 600;
+      margin-right: 6px;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text);
+      padding: 8px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease, color 0.15s ease;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .icon-btn:hover, .icon-btn:focus-visible {
+      background: var(--border);
+      outline: none;
+    }
+
+    .icon-btn svg {
+      width: 20px;
+      height: 20px;
+      display: block;
+    }
+
+    /* =============================================
+       MAIN LAYOUT
+    ============================================= */
+    main {
+      max-width: var(--content-width);
+      margin: 0 auto;
+      padding: 32px 20px 60px;
+    }
+
+    @media (min-width: 680px) {
+      main { padding: 40px 40px 80px; }
+    }
+
+    /* =============================================
+       CHAPTER HEADER
+    ============================================= */
+    .chapter-header {
+      margin-bottom: 40px;
+    }
+
+    .part-label {
+      font-family: var(--font-ui);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--secondary);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .chapter-number {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .chapter-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 5vw, 2.8rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+
+    .chapter-teaser {
+      font-family: var(--font-body);
+      font-size: 1.1rem;
+      font-style: italic;
+      color: var(--muted);
+      line-height: 1.6;
+      border-left: 3px solid var(--accent);
+      padding-left: 16px;
+      margin-top: 16px;
+    }
+
+    /* =============================================
+       CHAPTER CONTENT — PROSE
+    ============================================= */
+    .chapter-content p {
+      margin-bottom: 1.4em;
+    }
+
+    .chapter-content h2 {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--text);
+      margin: 2em 0 0.6em;
+      line-height: 1.2;
+    }
+
+    .chapter-content h3 {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--secondary);
+      margin: 1.6em 0 0.5em;
+      line-height: 1.3;
+    }
+
+    .chapter-content strong { font-weight: 700; }
+    .chapter-content em { font-style: italic; }
+
+    .chapter-content a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-decoration-color: transparent;
+      text-underline-offset: 3px;
+      transition: text-decoration-color 0.15s ease;
+    }
+
+    .chapter-content a:hover {
+      text-decoration-color: var(--accent);
+    }
+
+    .chapter-content ul, .chapter-content ol {
+      margin: 0 0 1.4em 1.5em;
+    }
+
+    .chapter-content li {
+      margin-bottom: 0.4em;
+    }
+
+    .chapter-content blockquote {
+      border-left: 3px solid var(--border);
+      padding: 8px 0 8px 20px;
+      margin: 1.4em 0;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    /* =============================================
+       CARDS
+    ============================================= */
+    .card {
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 24px;
+      border-left: 4px solid var(--border);
+      background: var(--card-bg);
+      transition: background-color 0.2s ease;
+    }
+
+    .card-label {
+      display: block;
+      font-family: var(--font-ui);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    /* --- Reveal Card --- */
+    .card-reveal {
+      border-left-color: var(--card-reveal-border);
+      background: var(--card-bg);
+    }
+
+    .card-reveal .card-label {
+      color: var(--accent);
+    }
+
+    /* --- Try This Card --- */
+    .card-try {
+      border-left-color: var(--card-try-border);
+      background: var(--card-try-bg);
+    }
+
+    .card-try .card-label {
+      color: var(--card-try-label);
+    }
+
+    /* --- Misconception Card --- */
+    .card-misconception {
+      border-left-color: var(--card-misconception-border);
+      background: var(--card-misconception-bg);
+    }
+
+    .card-misconception .card-label {
+      color: var(--card-misconception-label);
+    }
+
+    .misconception-quote {
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--text);
+      margin-bottom: 12px;
+      line-height: 1.6;
+    }
+
+    .reveal-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-ui);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--card-misconception-label);
+      cursor: pointer;
+      background: none;
+      border: 1px solid var(--card-misconception-border);
+      border-radius: 6px;
+      padding: 6px 12px;
+      margin-top: 4px;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      transition: background 0.15s ease;
+      user-select: none;
+    }
+
+    .reveal-trigger:hover, .reveal-trigger:focus-visible {
+      background: rgba(184, 134, 11, 0.1);
+      outline: none;
+    }
+
+    .reveal-trigger .reveal-icon {
+      transition: transform 0.2s ease;
+      display: inline-block;
+    }
+
+    .reveal-trigger[aria-expanded="true"] .reveal-icon {
+      transform: rotate(180deg);
+    }
+
+    .reveal-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, opacity 0.3s ease, margin-top 0.3s ease;
+      opacity: 0;
+      margin-top: 0;
+    }
+
+    .reveal-answer.open {
+      max-height: 800px;
+      opacity: 1;
+      margin-top: 14px;
+    }
+
+    .reveal-answer p:last-child { margin-bottom: 0; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-answer { transition: none; }
+    }
+
+    /* --- Comedy Card --- */
+    .card-comedy {
+      border-left-color: var(--card-comedy-border);
+      background: var(--card-comedy-bg);
+    }
+
+    .card-comedy .card-label {
+      color: var(--card-comedy-label);
+    }
+
+    /* --- Takeaway Card --- */
+    .card-takeaway {
+      border-left-color: var(--accent);
+      background: var(--card-takeaway-bg);
+    }
+
+    .card-takeaway .card-label {
+      color: var(--card-takeaway-text);
+    }
+
+    .card-takeaway ul {
+      margin: 0 0 0 1.2em;
+    }
+
+    .card-takeaway li {
+      margin-bottom: 0.5em;
+      font-weight: 500;
+    }
+
+    /* =============================================
+       SCROLL REVEAL
+    ============================================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+
+    /* =============================================
+       CHAPTER NAVIGATION (PREV/NEXT)
+    ============================================= */
+    .chapter-nav {
+      display: flex;
+      gap: 16px;
+      margin-top: 56px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+    }
+
+    .nav-btn {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 16px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.15s ease, background 0.15s ease;
+      min-width: 0;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .nav-btn:hover, .nav-btn:focus-visible {
+      border-color: var(--accent);
+      background: var(--bg);
+      outline: none;
+    }
+
+    .nav-btn.nav-next {
+      text-align: right;
+    }
+
+    .nav-btn.nav-placeholder {
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .nav-direction {
+      font-family: var(--font-ui);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .nav-title {
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.4;
+    }
+
+    /* =============================================
+       HAMBURGER NAVIGATION OVERLAY
+    ============================================= */
+    #nav-overlay {
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      z-index: 500;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      transform: translateX(100%);
+      transition: transform 0.3s ease;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    #nav-overlay.open {
+      transform: translateX(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #nav-overlay { transition: none; }
+    }
+
+    .nav-overlay-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      background: var(--bg);
+      z-index: 10;
+    }
+
+    .nav-overlay-book-title {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .nav-overlay-content {
+      padding: 24px 20px 60px;
+      max-width: var(--content-width);
+      margin: 0 auto;
+    }
+
+    .nav-part-heading {
+      font-family: var(--font-ui);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--secondary);
+      margin: 28px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-part-heading:first-child {
+      margin-top: 4px;
+    }
+
+    .nav-chapter-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .nav-chapter-item a {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      padding: 10px 12px;
+      text-decoration: none;
+      color: var(--text);
+      border-radius: 8px;
+      transition: background 0.15s ease;
+      line-height: 1.4;
+    }
+
+    .nav-chapter-item a:hover {
+      background: var(--border);
+    }
+
+    .nav-chapter-item.current a {
+      background: rgba(196, 30, 58, 0.08);
+    }
+
+    .nav-ch-num {
+      font-family: var(--font-ui);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      min-width: 24px;
+      flex-shrink: 0;
+    }
+
+    .nav-ch-title {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      line-height: 1.4;
+    }
+
+    .nav-chapter-item.current .nav-ch-num {
+      color: var(--accent);
+    }
+
+    .current-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+      margin-left: auto;
+      flex-shrink: 0;
+      align-self: center;
+    }
+
+    /* =============================================
+       UTILITY
+    ============================================= */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* =============================================
+       FOOTER
+    ============================================= */
+    .site-footer {
+      text-align: center;
+      padding: 24px 20px;
+      font-family: var(--font-ui);
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      margin-top: 20px;
+    }
+
+    .site-footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* =============================================
+       RESPONSIVE TWEAKS
+    ============================================= */
+    @media (max-width: 360px) {
+      :root { font-size: 16px; }
+      .chapter-title { font-size: 1.6rem; }
+    }
+
+    @media (min-width: 768px) {
+      .chapter-title { font-size: 2.8rem; }
+      .nav-overlay-content { padding: 32px 40px 80px; }
+    }
+
+    /* =============================================
+       OBSERVATION JOURNAL CARD
+    ============================================= */
+    .card-journal {
+      background: #f0ede8;
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 24px;
+      margin: 40px 0 24px;
+    }
+
+    [data-theme="dark"] .card-journal {
+      background: #2a2520;
+    }
+
+    .card-journal .journal-heading {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .card-journal .journal-subtext {
+      font-family: var(--font-ui);
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+
+    .journal-textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: var(--text);
+      background: var(--card-bg);
+      resize: vertical;
+      transition: border-color 0.15s ease, background 0.15s ease;
+      display: block;
+    }
+
+    .journal-textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .journal-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .journal-save-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 18px;
+      font-family: var(--font-ui);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      transition: opacity 0.15s ease;
+    }
+
+    .journal-save-btn:hover {
+      opacity: 0.88;
+    }
+
+    .journal-save-feedback {
+      font-family: var(--font-ui);
+      font-size: 13px;
+      color: var(--card-try-label);
+      display: none;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .journal-save-feedback.visible {
+      display: flex;
+    }
+
+    .journal-prefill-note {
+      font-family: var(--font-ui);
+      font-size: 12px;
+      color: var(--muted);
+      font-style: italic;
+      display: none;
+    }
+
+    .journal-prefill-note.visible {
+      display: block;
+    }
+
+    .journal-count {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-family: var(--font-ui);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* =============================================
+       SHARE BUTTON
+    ============================================= */
+    .share-row {
+      display: flex;
+      justify-content: flex-end;
+      margin: 0 0 8px;
+    }
+
+    .share-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-family: var(--font-ui);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+    }
+
+    .share-btn:hover, .share-btn:focus-visible {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(196,30,58,0.04);
+      outline: none;
+    }
+
+    .share-btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .share-feedback {
+      font-family: var(--font-ui);
+      font-size: 12px;
+      color: var(--card-try-label);
+      margin-left: 8px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .share-feedback.visible {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Progress Bar -->
+  <div id="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Reading progress"></div>
+
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="header-title">
+      <span class="chapter-label">Ch 16</span>You are worth ₹8,000 to Netflix. Maybe ₹2,500.
+    </div>
+    <div class="header-controls">
+      <!-- Dark mode toggle -->
+      <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <!-- Sun icon (shown in dark mode) -->
+        <svg id="icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none" aria-hidden="true">
+          <circle cx="12" cy="12" r="5"/>
+          <line x1="12" y1="1" x2="12" y2="3"/>
+          <line x1="12" y1="21" x2="12" y2="23"/>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+          <line x1="1" y1="12" x2="3" y2="12"/>
+          <line x1="21" y1="12" x2="23" y2="12"/>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+        <!-- Moon icon (shown in light mode) -->
+        <svg id="icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+      <!-- Hamburger -->
+      <button class="icon-btn" id="menu-open" aria-label="Open chapter menu" aria-expanded="false" aria-controls="nav-overlay">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Navigation Overlay -->
+  <nav id="nav-overlay" aria-label="Chapter navigation" aria-hidden="true">
+    <div class="nav-overlay-header">
+      <span class="nav-overlay-book-title">How the World Actually Works</span>
+      <button class="icon-btn" id="menu-close" aria-label="Close chapter menu">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <div class="nav-overlay-content">
+      <h3 class="nav-part-heading">The Upgrade You Didn't Notice</h3>
+<ul class="nav-chapter-list">
+<li class="nav-chapter-item"><a href="ch01.html"><span class="nav-ch-num">1</span><span class="nav-ch-title">Your life is better than a king's. Here's why.</span></a></li>
+<li class="nav-chapter-item"><a href="ch02.html"><span class="nav-ch-num">2</span><span class="nav-ch-title">How a water purifier salesman changed India.</span></a></li>
+<li class="nav-chapter-item"><a href="ch03.html"><span class="nav-ch-num">3</span><span class="nav-ch-title">The ₹1,500 smartphone that connected 750 million people.</span></a></li>
+<li class="nav-chapter-item"><a href="ch04.html"><span class="nav-ch-num">4</span><span class="nav-ch-title">Why your grandmother's chai stall accepts UPI.</span></a></li>
+<li class="nav-chapter-item"><a href="ch05.html"><span class="nav-ch-num">5</span><span class="nav-ch-title">The most important marketing framework fits in one sentence.</span></a></li>
+</ul>
+<h3 class="nav-part-heading">How You Choose (And Why It Feels Like Your Idea)</h3>
+<ul class="nav-chapter-list">
+<li class="nav-chapter-item"><a href="ch06.html"><span class="nav-ch-num">6</span><span class="nav-ch-title">You didn't choose that phone. You were positioned into it.</span></a></li>
+<li class="nav-chapter-item"><a href="ch07.html"><span class="nav-ch-num">7</span><span class="nav-ch-title">The price was never ₹999.</span></a></li>
+<li class="nav-chapter-item"><a href="ch08.html"><span class="nav-ch-num">8</span><span class="nav-ch-title">Why “limited edition” works even when you know it's a trick.</span></a></li>
+<li class="nav-chapter-item"><a href="ch09.html"><span class="nav-ch-num">9</span><span class="nav-ch-title">The rating you trusted was written by someone like you.</span></a></li>
+<li class="nav-chapter-item"><a href="ch10.html"><span class="nav-ch-num">10</span><span class="nav-ch-title">You bought the experience, not the product.</span></a></li>
+</ul>
+<h3 class="nav-part-heading">The System Behind the Screen</h3>
+<ul class="nav-chapter-list">
+<li class="nav-chapter-item"><a href="ch11.html"><span class="nav-ch-num">11</span><span class="nav-ch-title">Someone figured out you'd be hungry at 8 PM.</span></a></li>
+<li class="nav-chapter-item"><a href="ch12.html"><span class="nav-ch-num">12</span><span class="nav-ch-title">The search result that costs ₹14 per click.</span></a></li>
+<li class="nav-chapter-item"><a href="ch13.html"><span class="nav-ch-num">13</span><span class="nav-ch-title">That influencer actually uses the product. Sometimes.</span></a></li>
+<li class="nav-chapter-item"><a href="ch14.html"><span class="nav-ch-num">14</span><span class="nav-ch-title">The email you ignore has the highest ROI in marketing.</span></a></li>
+<li class="nav-chapter-item"><a href="ch15.html"><span class="nav-ch-num">15</span><span class="nav-ch-title">Your feed is a curated store, not a public square.</span></a></li>
+</ul>
+<h3 class="nav-part-heading">The Maths That Makes It Work</h3>
+<ul class="nav-chapter-list">
+<li class="nav-chapter-item current"><a href="ch16.html"><span class="nav-ch-num">16</span><span class="nav-ch-title">You are worth ₹8,000 to Netflix. Maybe ₹2,500.</span><span class="current-dot" aria-hidden="true"></span></a></li>
+<li class="nav-chapter-item"><a href="ch17.html"><span class="nav-ch-num">17</span><span class="nav-ch-title">Why Zomato paid ₹200 to get you to order once.</span></a></li>
+<li class="nav-chapter-item"><a href="ch18.html"><span class="nav-ch-num">18</span><span class="nav-ch-title">The ₹200 discount when you try to cancel is not generosity.</span></a></li>
+<li class="nav-chapter-item"><a href="ch19.html"><span class="nav-ch-num">19</span><span class="nav-ch-title">How a coffee brand knows which channel found you.</span></a></li>
+<li class="nav-chapter-item"><a href="ch20.html"><span class="nav-ch-num">20</span><span class="nav-ch-title">The startup that spent ₹20,000 crore and disappeared.</span></a></li>
+</ul>
+<h3 class="nav-part-heading">The Frontier</h3>
+<ul class="nav-chapter-list">
+<li class="nav-chapter-item"><a href="ch21.html"><span class="nav-ch-num">21</span><span class="nav-ch-title">The AI that writes better ads than most humans.</span></a></li>
+<li class="nav-chapter-item"><a href="ch22.html"><span class="nav-ch-num">22</span><span class="nav-ch-title">Google answered your question. You never clicked.</span></a></li>
+<li class="nav-chapter-item"><a href="ch23.html"><span class="nav-ch-num">23</span><span class="nav-ch-title">Your phone didn't listen. The data was enough.</span></a></li>
+<li class="nav-chapter-item"><a href="ch24.html"><span class="nav-ch-num">24</span><span class="nav-ch-title">The dashboard that shows everything and explains nothing.</span></a></li>
+<li class="nav-chapter-item"><a href="ch25.html"><span class="nav-ch-num">25</span><span class="nav-ch-title">The 3-second rule: why half your experience is decided before you arrive.</span></a></li>
+</ul>
+<h3 class="nav-part-heading">Your Lens</h3>
+<ul class="nav-chapter-list">
+<li class="nav-chapter-item"><a href="ch26.html"><span class="nav-ch-num">26</span><span class="nav-ch-title">How to read your own media diet.</span></a></li>
+<li class="nav-chapter-item"><a href="ch27.html"><span class="nav-ch-num">27</span><span class="nav-ch-title">The 20 things most people get wrong about marketing.</span></a></li>
+<li class="nav-chapter-item"><a href="ch28.html"><span class="nav-ch-num">28</span><span class="nav-ch-title">How to tell good marketing from bad marketing.</span></a></li>
+<li class="nav-chapter-item"><a href="ch29.html"><span class="nav-ch-num">29</span><span class="nav-ch-title">The question that started modern advertising. And hasn't been answered.</span></a></li>
+<li class="nav-chapter-item"><a href="ch30.html"><span class="nav-ch-num">30</span><span class="nav-ch-title">What you see now that you couldn't see before.</span></a></li>
+</ul>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main id="main-content">
+    <!-- Chapter Header -->
+    <header class="chapter-header">
+      <span class="part-label">The Maths That Makes It Work</span>
+      <span class="chapter-number">Chapter 16</span>
+      <h1 class="chapter-title">You are worth ₹8,000 to Netflix. Maybe ₹2,500.</h1>
+      <p class="chapter-teaser">CLV sounds like one number. It's actually three very different ones.</p>
+    </header>
+
+    <!-- Chapter Content injected here -->
+    <article class="chapter-content">
+      <p><em>Priya watches Netflix every night — Wednesday, Squid Game, whatever's trending — and has never paid a rupee for it. Her brother Rohit pays ₹649 a month and shares his password; fourteen months in, that's ₹9,086 Netflix has collected from this household. This morning Priya opens the app and sees the message she's been dreading: "Your household hasn't used Netflix recently. Confirm your location or add an extra member."</em></p>
+<p>Here's a question that sounds simple but isn't: how much is a customer worth?</p>
+<p>The instinct is to add up what they spend. Rohit pays ₹649 a month. If he stays for three years, that's ₹649 × 36 = ₹23,364. Done, right?</p>
+<p>Not even close. That number — total revenue over a customer's lifetime — is called <strong>Revenue CLV</strong>. It's the headline figure. The one startups put in pitch decks. And it's the least useful of the three.</p>
+
+<div class="card card-reveal reveal"><span class="card-label">The Reveal</span><h2>Three Versions of "What You're Worth"</h2>
+<p><strong>Revenue CLV</strong> is just total payments. No costs deducted. If Rohit pays ₹649/month for 14 months, his Revenue CLV is ₹9,086. This is the number marketers love to quote because it sounds impressive.</p>
+<p><strong>Gross CLV</strong> subtracts the direct cost of delivering the service — bandwidth, licensing fees paid to studios, server infrastructure, customer support. Netflix licenses <em>Squid Game</em> for every country it streams in. That's not free. For a streaming service, these content and delivery costs typically eat 50–65% of revenue. So Rohit's Gross CLV might be ₹9,086 × 0.40 = ₹3,634. Suddenly less exciting.</p>
+<p><strong>Net CLV</strong> goes further: subtract the cost of <em>acquiring</em> Rohit in the first place. Netflix didn't wait for Rohit to find them organically. They ran Instagram ads. They had a free trial. They paid for app store visibility. Acquiring one subscriber in India costs Netflix roughly ₹400–₹700 once you average it all out. Knock that off: Net CLV ≈ ₹2,900–₹3,200.</p>
+<p>Then subtract ongoing costs: billing infrastructure, password-reset emails, recommendation engine compute, content localization. Net CLV for an Indian standard-plan subscriber is plausibly ₹2,000–₹2,500.</p>
+<p>Which means Rohit's real value to Netflix is about a quarter of what the headline number suggests.</p></div>
+
+<p>Now back to Priya. She's a password sharer. Her Revenue CLV is ₹0. Her Gross CLV is negative — Netflix is serving her content without getting paid. She costs them bandwidth, licensing, server cycles. Every episode of <em>Wednesday</em> she streams makes Netflix's financials slightly worse.</p>
+<p>This is not a moral judgment. It's math. And it explains exactly why Netflix spent 2022–2023 systematically closing the shared-password loophole globally. By some estimates, 100 million households were sharing passwords. If even 30% of those converted to paid accounts at ₹199/month (Netflix's new basic plan for exactly this audience), that's tens of millions of new paying subscribers.</p>
+<p>Priya's choice now: pay ₹199/month and become a low-Revenue-CLV customer, or find another way.</p>
+
+<div class="card card-misconception reveal"><span class="card-label">What Most People Get Wrong</span><div class="misconception-quote"><strong>"Customer lifetime value is the total revenue from a customer."</strong></div><button class="reveal-trigger" aria-expanded="false" aria-controls="misconception-answer-1">See why this is wrong&nbsp;<span class="reveal-icon" aria-hidden="true">&#9660;</span></button><div class="reveal-answer" id="misconception-answer-1"><p>This is Revenue CLV — and it's the least honest version of the number. Companies that make decisions based on Revenue CLV tend to over-acquire customers and under-invest in retention, because they don't see how expensive delivery and acquisition really are. The question that actually matters is: after we've paid to get this customer, and after we've paid to serve them every month, how much is left? That's Net CLV. It's smaller. It's also the only number worth building a business on.</p></div></div>
+
+<p>The gap between Revenue and Net CLV isn't just a Netflix story. It shows up everywhere:</p>
+<p>A telecom company might have Revenue CLV of ₹15,000 per subscriber but Net CLV of ₹3,000 once you account for towers, spectrum fees, customer service calls, and a ₹500 SIM activation offer. A bank might have Revenue CLV of ₹80,000 per credit card customer (annual fees + interest + interchange) but Net CLV of ₹18,000 after fraud losses, reward cashback, credit defaults, and customer acquisition costs.</p>
+<p>The ratio of Net to Revenue CLV — let's call it the CLV efficiency ratio — varies dramatically by industry. Software companies can be 40–60% efficient (low delivery cost once the product exists). Ecommerce might be 8–15% efficient. Delivery apps might actually be negative for the first two years.</p>
+<p>This is also why companies obsess over what's called <strong>increasing consumption frequency</strong> — getting you to use the product more often without proportionally increasing their costs. Colgate famously figured out that if you show people squeezing a big blob of toothpaste in ads, they use more toothpaste per brushing, buy tubes more often, and Revenue CLV goes up while delivery costs barely budge. Netflix pushes autoplay for the same reason: the more you watch, the more likely you renew, and streaming one more episode costs them almost nothing extra.</p>
+<p>Priya watching six episodes a night isn't just engagement. It's a calculated bet on retention.</p>
+
+<div class="card card-try reveal"><span class="card-label">Try This</span><p>Pick a subscription you're currently paying for — Spotify, Amazon Prime, Hotstar, whatever. Calculate your Revenue CLV: monthly price × number of months you've been subscribed. Now estimate: what percentage of that do you think is actual profit for the company, after content costs, infrastructure, and the cost of acquiring you? If your guess is above 50%, you might be surprised. Most subscription services operate on Net CLV margins of 15–30%. That coffee-table number you calculated? The company probably keeps about one-fifth of it.</p></div>
+
+<p>Here's the uncomfortable flip side: if you've been a customer for a long time without causing problems — no chargebacks, no excessive customer-service calls, paying on time — you are genuinely valuable in ways that don't show up in simple Revenue CLV calculations. Long-tenured customers often have lower support costs (they know how the product works), lower churn probability (switching costs accumulate), and higher cross-sell rates (they trust the brand).</p>
+<p>Which is why, when Priya finally does pay that ₹199/month, Netflix will be watching her carefully. Do her viewing habits suggest she'll upgrade to the standard plan? Will she tell her friends? How often does she log in?</p>
+<p>Every one of those behaviours shifts her CLV calculation. She went from ₹0 to potentially ₹4,000+ in Net CLV over two years, just by making a single decision.</p>
+<p>That's why the password crackdown wasn't punitive. It was just arithmetic.</p>
+
+<div class="card card-takeaway reveal"><span class="card-label">Takeaway</span><p class="takeaway-text">Revenue CLV is flattering. Gross CLV is sobering. Net CLV is the truth — and it's usually 60-75% smaller than the headline number.</p></div>
+    </article>
+
+    <!-- Observation Journal -->
+    <div class="card-journal reveal"><h2 class="journal-heading">What did you notice?</h2><p class="journal-subtext">After reading this chapter, write one thing you observed in your own life. Your entries are saved on this device.</p><p class="journal-prefill-note" id="journal-prefill-note">Previously saved</p><textarea id="journal-textarea" class="journal-textarea" rows="3" placeholder="Write your observation here…" data-key="journal-ch16" aria-label="Observation journal"></textarea><div class="journal-actions"><button id="journal-save-btn" class="journal-save-btn"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>Save</button><span id="journal-save-feedback" class="journal-save-feedback"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Saved</span></div><div class="journal-count" id="journal-count"></div></div><div class="share-row"><button id="share-btn" class="share-btn" aria-label="Share this chapter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>Share this chapter</button><span id="share-feedback" class="share-feedback"></span></div>
+
+    <!-- Prev / Next Navigation -->
+    <nav class="chapter-nav" aria-label="Previous and next chapters">
+      <a href="ch15.html" class="nav-btn nav-prev"><span class="nav-direction">&#8592; Previous</span><span class="nav-title">Your feed is a curated store, not a public square.</span></a>
+      <a href="ch17.html" class="nav-btn nav-next"><span class="nav-direction">Next &#8594;</span><span class="nav-title">Why Zomato paid ₹200 to get you to order once.</span></a>
+    </nav>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <em>How the World Actually Works</em> &mdash; Prof. Karthikeyan Balakumar, IIM Sirmaur &mdash; Free for students
+  </footer>
+
+  <script>
+    /* =============================================
+       PROGRESS BAR
+    ============================================= */
+    (function() {
+      const bar = document.getElementById('progress-bar');
+      function updateProgress() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+        bar.style.width = pct + '%';
+        bar.setAttribute('aria-valuenow', Math.round(pct));
+      }
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      updateProgress();
+    })();
+
+    /* =============================================
+       DARK MODE
+    ============================================= */
+    (function() {
+      const html = document.documentElement;
+      const btn  = document.getElementById('theme-toggle');
+      const sun  = document.getElementById('icon-sun');
+      const moon = document.getElementById('icon-moon');
+
+      function applyTheme(theme) {
+        html.setAttribute('data-theme', theme);
+        if (theme === 'dark') {
+          sun.style.display  = 'block';
+          moon.style.display = 'none';
+          btn.setAttribute('aria-label', 'Switch to light mode');
+        } else {
+          sun.style.display  = 'none';
+          moon.style.display = 'block';
+          btn.setAttribute('aria-label', 'Switch to dark mode');
+        }
+      }
+
+      // Load saved preference, fall back to system preference
+      const saved  = localStorage.getItem('theme');
+      const system = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      applyTheme(saved || system);
+
+      btn.addEventListener('click', function() {
+        const current = html.getAttribute('data-theme');
+        const next    = current === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+        localStorage.setItem('theme', next);
+      });
+
+      // Follow system changes if user hasn't manually set
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(e) {
+        if (!localStorage.getItem('theme')) {
+          applyTheme(e.matches ? 'dark' : 'light');
+        }
+      });
+    })();
+
+    /* =============================================
+       HAMBURGER MENU
+    ============================================= */
+    (function() {
+      const overlay   = document.getElementById('nav-overlay');
+      const openBtn   = document.getElementById('menu-open');
+      const closeBtn  = document.getElementById('menu-close');
+      let   lastFocus = null;
+
+      function openMenu() {
+        lastFocus = document.activeElement;
+        overlay.classList.add('open');
+        overlay.setAttribute('aria-hidden', 'false');
+        openBtn.setAttribute('aria-expanded', 'true');
+        document.body.style.overflow = 'hidden';
+        // Focus the close button
+        setTimeout(function() { closeBtn.focus(); }, 50);
+        // Trap focus
+        document.addEventListener('keydown', trapFocus);
+      }
+
+      function closeMenu() {
+        overlay.classList.remove('open');
+        overlay.setAttribute('aria-hidden', 'true');
+        openBtn.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+        document.removeEventListener('keydown', trapFocus);
+        if (lastFocus) { lastFocus.focus(); }
+      }
+
+      function trapFocus(e) {
+        if (e.key === 'Escape') { closeMenu(); return; }
+        if (e.key !== 'Tab') return;
+        const focusable = overlay.querySelectorAll(
+          'button, a[href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+        );
+        const first = focusable[0];
+        const last  = focusable[focusable.length - 1];
+        if (e.shiftKey) {
+          if (document.activeElement === first) { e.preventDefault(); last.focus(); }
+        } else {
+          if (document.activeElement === last)  { e.preventDefault(); first.focus(); }
+        }
+      }
+
+      openBtn.addEventListener('click', openMenu);
+      closeBtn.addEventListener('click', closeMenu);
+
+      // Close on backdrop click (clicking overlay bg outside content)
+      overlay.addEventListener('click', function(e) {
+        if (e.target === overlay) closeMenu();
+      });
+    })();
+
+    /* =============================================
+       MISCONCEPTION REVEAL
+    ============================================= */
+    (function() {
+      document.querySelectorAll('.reveal-trigger').forEach(function(trigger) {
+        const answerId = trigger.getAttribute('aria-controls');
+        const answer   = answerId ? document.getElementById(answerId) : trigger.nextElementSibling;
+
+        if (!answer) return;
+
+        trigger.addEventListener('click', function() {
+          const isOpen = answer.classList.contains('open');
+          answer.classList.toggle('open', !isOpen);
+          trigger.setAttribute('aria-expanded', String(!isOpen));
+          if (!isOpen) {
+            // Announce to screen readers
+            answer.removeAttribute('hidden');
+          }
+        });
+      });
+    })();
+
+    /* =============================================
+       OBSERVATION JOURNAL
+    ============================================= */
+    (function() {
+      var textarea     = document.getElementById('journal-textarea');
+      var saveBtn      = document.getElementById('journal-save-btn');
+      var feedback     = document.getElementById('journal-save-feedback');
+      var prefillNote  = document.getElementById('journal-prefill-note');
+      var countEl      = document.getElementById('journal-count');
+      var storageKey   = textarea ? textarea.getAttribute('data-key') : null;
+
+      if (!textarea || !saveBtn || !storageKey) return;
+
+      // Count total journal entries across all 30 chapters
+      function countEntries() {
+        var count = 0;
+        for (var i = 1; i <= 30; i++) {
+          var k = 'journal-ch' + String(i).padStart(2, '0');
+          if (localStorage.getItem(k)) count++;
+        }
+        return count;
+      }
+
+      function updateCount() {
+        if (countEl) {
+          countEl.textContent = "You've written " + countEntries() + "/30 entries";
+        }
+      }
+
+      // Pre-fill if saved entry exists
+      var saved = localStorage.getItem(storageKey);
+      if (saved) {
+        textarea.value = saved;
+        if (prefillNote) { prefillNote.classList.add('visible'); }
+      }
+      updateCount();
+
+      // Save on button click
+      saveBtn.addEventListener('click', function() {
+        var val = textarea.value.trim();
+        if (!val) return;
+        localStorage.setItem(storageKey, val);
+        if (feedback) {
+          feedback.classList.add('visible');
+          setTimeout(function() { feedback.classList.remove('visible'); }, 2500);
+        }
+        if (prefillNote) { prefillNote.classList.add('visible'); }
+        updateCount();
+      });
+    })();
+
+    /* =============================================
+       SHARE BUTTON
+    ============================================= */
+    (function() {
+      var shareBtn      = document.getElementById('share-btn');
+      var shareFeedback = document.getElementById('share-feedback');
+      if (!shareBtn) return;
+
+      shareBtn.addEventListener('click', function() {
+        var url   = window.location.href;
+        var title = document.title;
+
+        function showFeedback(msg) {
+          if (shareFeedback) {
+            shareFeedback.textContent = msg;
+            shareFeedback.classList.add('visible');
+            setTimeout(function() { shareFeedback.classList.remove('visible'); }, 2500);
+          }
+        }
+
+        if (navigator.share) {
+          navigator.share({ title: title, url: url }).catch(function() {});
+        } else if (navigator.clipboard) {
+          navigator.clipboard.writeText(url).then(function() {
+            showFeedback('Link copied!');
+          }).catch(function() {
+            showFeedback('Could not copy');
+          });
+        } else {
+          // Fallback: execCommand
+          var temp = document.createElement('input');
+          temp.value = url;
+          document.body.appendChild(temp);
+          temp.select();
+          try {
+            document.execCommand('copy');
+            showFeedback('Link copied!');
+          } catch(e) {
+            showFeedback('Copy the URL manually');
+          }
+          document.body.removeChild(temp);
+        }
+      });
+    })();
+
+    /* =============================================
+       SCROLL REVEAL — IntersectionObserver
+    ============================================= */
+    (function() {
+      // Respect reduced motion
+      var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReduced) {
+        document.querySelectorAll('.reveal').forEach(function(el) {
+          el.classList.add('visible');
+        });
+        return;
+      }
+
+      if (!('IntersectionObserver' in window)) {
+        // Fallback: make all visible
+        document.querySelectorAll('.reveal').forEach(function(el) {
+          el.classList.add('visible');
+        });
+        return;
+      }
+
+      var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.1,
+        rootMargin: '0px 0px -40px 0px'
+      });
+
+      document.querySelectorAll('.reveal').forEach(function(el) {
+        observer.observe(el);
+      });
+    })();
+  </script>
+
+</body>
+</html>

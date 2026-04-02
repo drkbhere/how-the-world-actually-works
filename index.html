@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A marketing lens on everyday life">
+  <title>How the World Actually Works</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
+  <style>
+    /* =============================================
+       CSS CUSTOM PROPERTIES
+    ============================================= */
+    :root {
+      --bg:          #faf9f7;
+      --text:        #1a1a1a;
+      --accent:      #c41e3a;
+      --secondary:   #0F3460;
+      --muted:       #6b6560;
+      --border:      #e0ddd8;
+      --card-bg:     #ffffff;
+
+      /* Card accent left-borders */
+      --card-reveal-border:       #c41e3a;
+      --card-try-bg:              #E8F5E9;
+      --card-try-border:          #2d6a4f;
+      --card-try-label:           #2d6a4f;
+      --card-misconception-bg:    #FFF3E0;
+      --card-misconception-border:#b8860b;
+      --card-misconception-label: #b8860b;
+      --card-comedy-bg:           #F3E5F5;
+      --card-comedy-border:       #7b1fa2;
+      --card-comedy-label:        #7b1fa2;
+      --card-takeaway-bg:         #E3F2FD;
+      --card-takeaway-text:       #c41e3a;
+
+      /* Layout */
+      --content-width: 640px;
+      --header-height: 48px;
+
+      /* Typography */
+      --font-body:    'Source Serif 4', Georgia, serif;
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-ui:      system-ui, -apple-system, sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --bg:          #1a1a1a;
+      --text:        #e0e0e0;
+      --muted:       #a09a94;
+      --border:      #333330;
+      --card-bg:     #242424;
+
+      /* Darken cards slightly in dark mode */
+      --card-try-bg:              #1a2e1c;
+      --card-misconception-bg:    #2a220e;
+      --card-comedy-bg:           #22102a;
+      --card-takeaway-bg:         #0e1f30;
+    }
+
+    /* =============================================
+       RESET & BASE
+    ============================================= */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      font-size: 18px;
+      scroll-behavior: smooth;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      line-height: 1.8;
+      min-height: 100vh;
+      transition: background-color 0.2s ease, color 0.2s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =============================================
+       PROGRESS BAR
+    ============================================= */
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: var(--accent);
+      z-index: 1000;
+      transition: width 0.1s linear;
+    }
+
+    /* =============================================
+       STICKY HEADER
+    ============================================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      height: var(--header-height);
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      z-index: 100;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .header-title {
+      font-family: var(--font-ui);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: calc(100% - 96px);
+      letter-spacing: 0.01em;
+    }
+
+    .header-title span.chapter-label {
+      color: var(--accent);
+      font-weight: 600;
+      margin-right: 6px;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text);
+      padding: 8px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease, color 0.15s ease;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .icon-btn:hover, .icon-btn:focus-visible {
+      background: var(--border);
+      outline: none;
+    }
+
+    .icon-btn svg {
+      width: 20px;
+      height: 20px;
+      display: block;
+    }
+
+    /* =============================================
+       MAIN LAYOUT
+    ============================================= */
+    main {
+      max-width: var(--content-width);
+      margin: 0 auto;
+      padding: 32px 20px 60px;
+    }
+
+    @media (min-width: 680px) {
+      main { padding: 40px 40px 80px; }
+    }
+
+    /* =============================================
+       CHAPTER HEADER
+    ============================================= */
+    .chapter-header {
+      margin-bottom: 40px;
+    }
+
+    .part-label {
+      font-family: var(--font-ui);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--secondary);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .chapter-number {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .chapter-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 5vw, 2.8rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+
+    .chapter-teaser {
+      font-family: var(--font-body);
+      font-size: 1.1rem;
+      font-style: italic;
+      color: var(--muted);
+      line-height: 1.6;
+      border-left: 3px solid var(--accent);
+      padding-left: 16px;
+      margin-top: 16px;
+    }
+
+    /* =============================================
+       CHAPTER CONTENT — PROSE
+    ============================================= */
+    .chapter-content p {
+      margin-bottom: 1.4em;
+    }
+
+    .chapter-content h2 {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--text);
+      margin: 2em 0 0.6em;
+      line-height: 1.2;
+    }
+
+    .chapter-content h3 {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--secondary);
+      margin: 1.6em 0 0.5em;
+      line-height: 1.3;
+    }
+
+    .chapter-content strong { font-weight: 700; }
+    .chapter-content em { font-style: italic; }
+
+    .chapter-content a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-decoration-color: transparent;
+      text-underline-offset: 3px;
+      transition: text-decoration-color 0.15s ease;
+    }
+
+    .chapter-content a:hover {
+      text-decoration-color: var(--accent);
+    }
+
+    .chapter-content ul, .chapter-content ol {
+      margin: 0 0 1.4em 1.5em;
+    }
+
+    .chapter-content li {
+      margin-bottom: 0.4em;
+    }
+
+    .chapter-content blockquote {
+      border-left: 3px solid var(--border);
+      padding: 8px 0 8px 20px;
+      margin: 1.4em 0;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    /* =============================================
+       CARDS
+    ============================================= */
+    .card {
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 24px;
+      border-left: 4px solid var(--border);
+      background: var(--card-bg);
+      transition: background-color 0.2s ease;
+    }
+
+    .card-label {
+      display: block;
+      font-family: var(--font-ui);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    /* --- Reveal Card --- */
+    .card-reveal {
+      border-left-color: var(--card-reveal-border);
+      background: var(--card-bg);
+    }
+
+    .card-reveal .card-label {
+      color: var(--accent);
+    }
+
+    /* --- Try This Card --- */
+    .card-try {
+      border-left-color: var(--card-try-border);
+      background: var(--card-try-bg);
+    }
+
+    .card-try .card-label {
+      color: var(--card-try-label);
+    }
+
+    /* --- Misconception Card --- */
+    .card-misconception {
+      border-left-color: var(--card-misconception-border);
+      background: var(--card-misconception-bg);
+    }
+
+    .card-misconception .card-label {
+      color: var(--card-misconception-label);
+    }
+
+    .misconception-quote {
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--text);
+      margin-bottom: 12px;
+      line-height: 1.6;
+    }
+
+    .reveal-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-ui);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--card-misconception-label);
+      cursor: pointer;
+      background: none;
+      border: 1px solid var(--card-misconception-border);
+      border-radius: 6px;
+      padding: 6px 12px;
+      margin-top: 4px;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      transition: background 0.15s ease;
+      user-select: none;
+    }
+
+    .reveal-trigger:hover, .reveal-trigger:focus-visible {
+      background: rgba(184, 134, 11, 0.1);
+      outline: none;
+    }
+
+    .reveal-trigger .reveal-icon {
+      transition: transform 0.2s ease;
+      display: inline-block;
+    }
+
+    .reveal-trigger[aria-expanded="true"] .reveal-icon {
+      transform: rotate(180deg);
+    }
+
+    .reveal-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, opacity 0.3s ease, margin-top 0.3s ease;
+      opacity: 0;
+      margin-top: 0;
+    }
+
+    .reveal-answer.open {
+      max-height: 800px;
+      opacity: 1;
+      margin-top: 14px;
+    }
+
+    .reveal-answer p:last-child { margin-bottom: 0; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-answer { transition: none; }
+    }
+
+    /* --- Comedy Card --- */
+    .card-comedy {
+      border-left-color: var(--card-comedy-border);
+      background: var(--card-comedy-bg);
+    }
+
+    .card-comedy .card-label {
+      color: var(--card-comedy-label);
+    }
+
+    /* --- Takeaway Card --- */
+    .card-takeaway {
+      border-left-color: var(--accent);
+      background: var(--card-takeaway-bg);
+    }
+
+    .card-takeaway .card-label {
+      color: var(--card-takeaway-text);
+    }
+
+    .card-takeaway ul {
+      margin: 0 0 0 1.2em;
+    }
+
+    .card-takeaway li {
+      margin-bottom: 0.5em;
+      font-weight: 500;
+    }
+
+    /* =============================================
+       SCROLL REVEAL
+    ============================================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+
+    /* =============================================
+       CHAPTER NAVIGATION (PREV/NEXT)
+    ============================================= */
+    .chapter-nav {
+      display: flex;
+      gap: 16px;
+      margin-top: 56px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+    }
+
+    .nav-btn {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 16px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.15s ease, background 0.15s ease;
+      min-width: 0;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .nav-btn:hover, .nav-btn:focus-visible {
+      border-color: var(--accent);
+      background: var(--bg);
+      outline: none;
+    }
+
+    .nav-btn.nav-next {
+      text-align: right;
+    }
+
+    .nav-btn.nav-placeholder {
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .nav-direction {
+      font-family: var(--font-ui);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .nav-title {
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.4;
+    }
+
+    /* =============================================
+       HAMBURGER NAVIGATION OVERLAY
+    ============================================= */
+    #nav-overlay {
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      z-index: 500;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      transform: translateX(100%);
+      transition: transform 0.3s ease;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    #nav-overlay.open {
+      transform: translateX(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #nav-overlay { transition: none; }
+    }
+
+    .nav-overlay-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      background: var(--bg);
+      z-index: 10;
+    }
+
+    .nav-overlay-book-title {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .nav-overlay-content {
+      padding: 24px 20px 60px;
+      max-width: var(--content-width);
+      margin: 0 auto;
+    }
+
+    .nav-part-heading {
+      font-family: var(--font-ui);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--secondary);
+      margin: 28px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-part-heading:first-child {
+      margin-top: 4px;
+    }
+
+    .nav-chapter-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .nav-chapter-item a {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      padding: 10px 12px;
+      text-decoration: none;
+      color: var(--text);
+      border-radius: 8px;
+      transition: background 0.15s ease;
+      line-height: 1.4;
+    }
+
+    .nav-chapter-item a:hover {
+      background: var(--border);
+    }
+
+    .nav-chapter-item.current a {
+      background: rgba(196, 30, 58, 0.08);
+    }
+
+    .nav-ch-num {
+      font-family: var(--font-ui);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      min-width: 24px;
+      flex-shrink: 0;
+    }
+
+    .nav-ch-title {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      line-height: 1.4;
+    }
+
+    .nav-chapter-item.current .nav-ch-num {
+      color: var(--accent);
+    }
+
+    .current-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+      margin-left: auto;
+      flex-shrink: 0;
+      align-self: center;
+    }
+
+    /* =============================================
+       UTILITY
+    ============================================= */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* =============================================
+       FOOTER
+    ============================================= */
+    .site-footer {
+      text-align: center;
+      padding: 24px 20px;
+      font-family: var(--font-ui);
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      margin-top: 20px;
+    }
+
+    .site-footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* =============================================
+       RESPONSIVE TWEAKS
+    ============================================= */
+    @media (max-width: 360px) {
+      :root { font-size: 16px; }
+      .chapter-title { font-size: 1.6rem; }
+    }
+
+    @media (min-width: 768px) {
+      .chapter-title { font-size: 2.8rem; }
+      .nav-overlay-content { padding: 32px 40px 80px; }
+    }
+
+    /* =============================================
+       OBSERVATION JOURNAL CARD
+    ============================================= */
+    .card-journal {
+      background: #f0ede8;
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 24px;
+      margin: 40px 0 24px;
+    }
+
+    [data-theme="dark"] .card-journal {
+      background: #2a2520;
+    }
+
+    .card-journal .journal-heading {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .card-journal .journal-subtext {
+      font-family: var(--font-ui);
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+
+    .journal-textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: var(--text);
+      background: var(--card-bg);
+      resize: vertical;
+      transition: border-color 0.15s ease, background 0.15s ease;
+      display: block;
+    }
+
+    .journal-textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .journal-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .journal-save-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 18px;
+      font-family: var(--font-ui);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      transition: opacity 0.15s ease;
+    }
+
+    .journal-save-btn:hover {
+      opacity: 0.88;
+    }
+
+    .journal-save-feedback {
+      font-family: var(--font-ui);
+      font-size: 13px;
+      color: var(--card-try-label);
+      display: none;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .journal-save-feedback.visible {
+      display: flex;
+    }
+
+    .journal-prefill-note {
+      font-family: var(--font-ui);
+      font-size: 12px;
+      color: var(--muted);
+      font-style: italic;
+      display: none;
+    }
+
+    .journal-prefill-note.visible {
+      display: block;
+    }
+
+    .journal-count {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-family: var(--font-ui);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* =============================================
+       SHARE BUTTON
+    ============================================= */
+    .share-row {
+      display: flex;
+      justify-content: flex-end;
+      margin: 0 0 8px;
+    }
+
+    .share-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-family: var(--font-ui);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+    }
+
+    .share-btn:hover, .share-btn:focus-visible {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(196,30,58,0.04);
+      outline: none;
+    }
+
+    .share-btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .share-feedback {
+      font-family: var(--font-ui);
+      font-size: 12px;
+      color: var(--card-try-label);
+      margin-left: 8px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .share-feedback.visible {
+      opacity: 1;
+    }
+  </style>
+  <style>
+    /* Index-specific styles */
+    .index-hero {
+      max-width: var(--content-width);
+      margin: 0 auto;
+      padding: 60px 20px 40px;
+      text-align: center;
+    }
+
+    @media (min-width: 680px) {
+      .index-hero { padding: 80px 40px 56px; }
+    }
+
+    .index-book-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 6vw, 3.4rem);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+
+    .index-subtitle {
+      font-family: var(--font-body);
+      font-size: 1.15rem;
+      font-style: italic;
+      color: var(--muted);
+      margin-bottom: 24px;
+      line-height: 1.6;
+    }
+
+    .index-author {
+      font-family: var(--font-ui);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      color: var(--secondary);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .index-affiliation {
+      font-family: var(--font-ui);
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 36px;
+    }
+
+    .start-btn {
+      display: inline-block;
+      padding: 14px 32px;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      font-family: var(--font-ui);
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+      border-radius: 10px;
+      transition: opacity 0.15s ease;
+    }
+
+    .start-btn:hover {
+      opacity: 0.88;
+    }
+
+    .index-toc {
+      max-width: var(--content-width);
+      margin: 0 auto;
+      padding: 0 20px 80px;
+    }
+
+    @media (min-width: 680px) {
+      .index-toc { padding: 0 40px 80px; }
+    }
+
+    .index-toc h2.index-toc-heading {
+      font-family: var(--font-ui);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 32px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+    }
+
+    .index-part {
+      margin-bottom: 40px;
+    }
+
+    .index-part-name {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 14px;
+      line-height: 1.3;
+    }
+
+    .index-chapter-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .index-chapter-list li a {
+      display: flex;
+      gap: 10px;
+      padding: 10px 12px;
+      text-decoration: none;
+      color: var(--text);
+      border-radius: 8px;
+      transition: background 0.15s ease;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.4;
+      align-items: baseline;
+    }
+
+    .index-chapter-list li a:hover {
+      background: var(--border);
+    }
+
+    .index-ch-num {
+      font-family: var(--font-ui);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      min-width: 24px;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="header-title">
+      <span class="chapter-label">How the World Actually Works</span>
+    </div>
+    <div class="header-controls">
+      <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg id="icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none" aria-hidden="true">
+          <circle cx="12" cy="12" r="5"/>
+          <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+          <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+        <svg id="icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <div class="index-hero">
+    <h1 class="index-book-title">How the World Actually Works</h1>
+    <p class="index-subtitle">A marketing lens on everyday life</p>
+    <p class="index-author">Prof. Karthikeyan Balakumar</p>
+    <p class="index-affiliation">IIM Sirmaur</p>
+    <a href="ch01.html" class="start-btn">Start Reading &rarr;</a>
+  </div>
+
+  <!-- Table of Contents -->
+  <div class="index-toc">
+    <h2 class="index-toc-heading">Table of Contents</h2>
+    <div class="index-part">
+<h2 class="index-part-name">The Upgrade You Didn't Notice</h2>
+<ul class="index-chapter-list">
+<li><a href="ch01.html"><span class="index-ch-num">1.</span> Your life is better than a king's. Here's why.</a></li>
+<li><a href="ch02.html"><span class="index-ch-num">2.</span> How a water purifier salesman changed India.</a></li>
+<li><a href="ch03.html"><span class="index-ch-num">3.</span> The ₹1,500 smartphone that connected 750 million people.</a></li>
+<li><a href="ch04.html"><span class="index-ch-num">4.</span> Why your grandmother's chai stall accepts UPI.</a></li>
+<li><a href="ch05.html"><span class="index-ch-num">5.</span> The most important marketing framework fits in one sentence.</a></li>
+</ul>
+</div>
+<div class="index-part">
+<h2 class="index-part-name">How You Choose (And Why It Feels Like Your Idea)</h2>
+<ul class="index-chapter-list">
+<li><a href="ch06.html"><span class="index-ch-num">6.</span> You didn't choose that phone. You were positioned into it.</a></li>
+<li><a href="ch07.html"><span class="index-ch-num">7.</span> The price was never ₹999.</a></li>
+<li><a href="ch08.html"><span class="index-ch-num">8.</span> Why “limited edition” works even when you know it's a trick.</a></li>
+<li><a href="ch09.html"><span class="index-ch-num">9.</span> The rating you trusted was written by someone like you.</a></li>
+<li><a href="ch10.html"><span class="index-ch-num">10.</span> You bought the experience, not the product.</a></li>
+</ul>
+</div>
+<div class="index-part">
+<h2 class="index-part-name">The System Behind the Screen</h2>
+<ul class="index-chapter-list">
+<li><a href="ch11.html"><span class="index-ch-num">11.</span> Someone figured out you'd be hungry at 8 PM.</a></li>
+<li><a href="ch12.html"><span class="index-ch-num">12.</span> The search result that costs ₹14 per click.</a></li>
+<li><a href="ch13.html"><span class="index-ch-num">13.</span> That influencer actually uses the product. Sometimes.</a></li>
+<li><a href="ch14.html"><span class="index-ch-num">14.</span> The email you ignore has the highest ROI in marketing.</a></li>
+<li><a href="ch15.html"><span class="index-ch-num">15.</span> Your feed is a curated store, not a public square.</a></li>
+</ul>
+</div>
+<div class="index-part">
+<h2 class="index-part-name">The Maths That Makes It Work</h2>
+<ul class="index-chapter-list">
+<li><a href="ch16.html"><span class="index-ch-num">16.</span> You are worth ₹8,000 to Netflix. Maybe ₹2,500.</a></li>
+<li><a href="ch17.html"><span class="index-ch-num">17.</span> Why Zomato paid ₹200 to get you to order once.</a></li>
+<li><a href="ch18.html"><span class="index-ch-num">18.</span> The ₹200 discount when you try to cancel is not generosity.</a></li>
+<li><a href="ch19.html"><span class="index-ch-num">19.</span> How a coffee brand knows which channel found you.</a></li>
+<li><a href="ch20.html"><span class="index-ch-num">20.</span> The startup that spent ₹20,000 crore and disappeared.</a></li>
+</ul>
+</div>
+<div class="index-part">
+<h2 class="index-part-name">The Frontier</h2>
+<ul class="index-chapter-list">
+<li><a href="ch21.html"><span class="index-ch-num">21.</span> The AI that writes better ads than most humans.</a></li>
+<li><a href="ch22.html"><span class="index-ch-num">22.</span> Google answered your question. You never clicked.</a></li>
+<li><a href="ch23.html"><span class="index-ch-num">23.</span> Your phone didn't listen. The data was enough.</a></li>
+<li><a href="ch24.html"><span class="index-ch-num">24.</span> The dashboard that shows everything and explains nothing.</a></li>
+<li><a href="ch25.html"><span class="index-ch-num">25.</span> The 3-second rule: why half your experience is decided before you arrive.</a></li>
+</ul>
+</div>
+<div class="index-part">
+<h2 class="index-part-name">Your Lens</h2>
+<ul class="index-chapter-list">
+<li><a href="ch26.html"><span class="index-ch-num">26.</span> How to read your own media diet.</a></li>
+<li><a href="ch27.html"><span class="index-ch-num">27.</span> The 20 things most people get wrong about marketing.</a></li>
+<li><a href="ch28.html"><span class="index-ch-num">28.</span> How to tell good marketing from bad marketing.</a></li>
+<li><a href="ch29.html"><span class="index-ch-num">29.</span> The question that started modern advertising. And hasn't been answered.</a></li>
+<li><a href="ch30.html"><span class="index-ch-num">30.</span> What you see now that you couldn't see before.</a></li>
+</ul>
+</div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <em>How the World Actually Works</em> &mdash; Prof. Karthikeyan Balakumar, IIM Sirmaur &mdash; Free for students
+  </footer>
+
+  <script>
+    (function() {
+      const html = document.documentElement;
+      const btn  = document.getElementById('theme-toggle');
+      const sun  = document.getElementById('icon-sun');
+      const moon = document.getElementById('icon-moon');
+
+      function applyTheme(theme) {
+        html.setAttribute('data-theme', theme);
+        if (theme === 'dark') {
+          sun.style.display  = 'block';
+          moon.style.display = 'none';
+          btn.setAttribute('aria-label', 'Switch to light mode');
+        } else {
+          sun.style.display  = 'none';
+          moon.style.display = 'block';
+          btn.setAttribute('aria-label', 'Switch to dark mode');
+        }
+      }
+
+      const saved  = localStorage.getItem('theme');
+      const system = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      applyTheme(saved || system);
+
+      btn.addEventListener('click', function() {
+        const current = html.getAttribute('data-theme');
+        const next    = current === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+        localStorage.setItem('theme', next);
+      });
+    })();
+  </script>
+
+</body>
+</html>

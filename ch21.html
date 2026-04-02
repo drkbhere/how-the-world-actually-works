@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="You spent 20 minutes writing that caption. ChatGPT did it in 4 seconds. And it's better.">
+  <title>Ch 21: The AI that writes better ads than most humans. — How the World Actually Works</title>
+  <!-- Open Graph / Social Share -->
+  <meta property="og:title" content="The AI that writes better ads than most humans.">
+  <meta property="og:description" content="You spent 20 minutes writing that caption. ChatGPT did it in 4 seconds. And it's better.">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="How the World Actually Works">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The AI that writes better ads than most humans.">
+  <meta name="twitter:description" content="You spent 20 minutes writing that caption. ChatGPT did it in 4 seconds. And it's better.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
+  <style>
+    /* =============================================
+       CSS CUSTOM PROPERTIES
+    ============================================= */
+    :root {
+      --bg:          #faf9f7;
+      --text:        #1a1a1a;
+      --accent:      #c41e3a;
+      --secondary:   #0F3460;
+      --muted:       #6b6560;
+      --border:      #e0ddd8;
+      --card-bg:     #ffffff;
+
+      /* Card accent left-borders */
+      --card-reveal-border:       #c41e3a;
+      --card-try-bg:              #E8F5E9;
+      --card-try-border:          #2d6a4f;
+      --card-try-label:           #2d6a4f;
+      --card-misconception-bg:    #FFF3E0;
+      --card-misconception-border:#b8860b;
+      --card-misconception-label: #b8860b;
+      --card-comedy-bg:           #F3E5F5;
+      --card-comedy-border:       #7b1fa2;
+      --card-comedy-label:        #7b1fa2;
+      --card-takeaway-bg:         #E3F2FD;
+      --card-takeaway-text:       #c41e3a;
+
+      /* Layout */
+      --content-width: 640px;
+      --header-height: 48px;
+
+      /* Typography */
+      --font-body:    'Source Serif 4', Georgia, serif;
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-ui:      system-ui, -apple-system, sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --bg:          #1a1a1a;
+      --text:        #e0e0e0;
+      --muted:       #a09a94;
+      --border:      #333330;
+      --card-bg:     #242424;
+
+      /* Darken cards slightly in dark mode */
+      --card-try-bg:              #1a2e1c;
+      --card-misconception-bg:    #2a220e;
+      --card-comedy-bg:           #22102a;
+      --card-takeaway-bg:         #0e1f30;
+    }
+
+    /* =============================================
+       RESET & BASE
+    ============================================= */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      font-size: 18px;
+      scroll-behavior: smooth;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      line-height: 1.8;
+      min-height: 100vh;
+      transition: background-color 0.2s ease, color 0.2s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =============================================
+       PROGRESS BAR
+    ============================================= */
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: var(--accent);
+      z-index: 1000;
+      transition: width 0.1s linear;
+    }
+
+    /* =============================================
+       STICKY HEADER
+    ============================================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      height: var(--header-height);
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      z-index: 100;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .header-title {
+      font-family: var(--font-ui);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: calc(100% - 96px);
+      letter-spacing: 0.01em;
+    }
+
+    .header-title span.chapter-label {
+      color: var(--accent);
+      font-weight: 600;
+      margin-right: 6px;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text);
+      padding: 8px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease, color 0.15s ease;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .icon-btn:hover, .icon-btn:focus-visible {
+      background: var(--border);
+      outline: none;
+    }
+
+    .icon-btn svg {
+      width: 20px;
+      height: 20px;
+      display: block;
+    }
+
+    /* =============================================
+       MAIN LAYOUT
+    ============================================= */
+    main {
+      max-width: var(--content-width);
+      margin: 0 auto;
+      padding: 32px 20px 60px;
+    }
+
+    @media (min-width: 680px) {
+      main { padding: 40px 40px 80px; }
+    }
+
+    /* =============================================
+       CHAPTER HEADER
+    ============================================= */
+    .chapter-header {
+      margin-bottom: 40px;
+    }
+
+    .part-label {
+      font-family: var(--font-ui);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--secondary);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .chapter-number {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .chapter-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 5vw, 2.8rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+
+    .chapter-teaser {
+      font-family: var(--font-body);
+      font-size: 1.1rem;
+      font-style: italic;
+      color: var(--muted);
+      line-height: 1.6;
+      border-left: 3px solid var(--accent);
+      padding-left: 16px;
+      margin-top: 16px;
+    }
+
+    /* =============================================
+       CHAPTER CONTENT — PROSE
+    ============================================= */
+    .chapter-content p {
+      margin-bottom: 1.4em;
+    }
+
+    .chapter-content h2 {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--text);
+      margin: 2em 0 0.6em;
+      line-height: 1.2;
+    }
+
+    .chapter-content h3 {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--secondary);
+      margin: 1.6em 0 0.5em;
+      line-height: 1.3;
+    }
+
+    .chapter-content strong { font-weight: 700; }
+    .chapter-content em { font-style: italic; }
+
+    .chapter-content a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-decoration-color: transparent;
+      text-underline-offset: 3px;
+      transition: text-decoration-color 0.15s ease;
+    }
+
+    .chapter-content a:hover {
+      text-decoration-color: var(--accent);
+    }
+
+    .chapter-content ul, .chapter-content ol {
+      margin: 0 0 1.4em 1.5em;
+    }
+
+    .chapter-content li {
+      margin-bottom: 0.4em;
+    }
+
+    .chapter-content blockquote {
+      border-left: 3px solid var(--border);
+      padding: 8px 0 8px 20px;
+      margin: 1.4em 0;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    /* =============================================
+       CARDS
+    ============================================= */
+    .card {
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 24px;
+      border-left: 4px solid var(--border);
+      background: var(--card-bg);
+      transition: background-color 0.2s ease;
+    }
+
+    .card-label {
+      display: block;
+      font-family: var(--font-ui);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    /* --- Reveal Card --- */
+    .card-reveal {
+      border-left-color: var(--card-reveal-border);
+      background: var(--card-bg);
+    }
+
+    .card-reveal .card-label {
+      color: var(--accent);
+    }
+
+    /* --- Try This Card --- */
+    .card-try {
+      border-left-color: var(--card-try-border);
+      background: var(--card-try-bg);
+    }
+
+    .card-try .card-label {
+      color: var(--card-try-label);
+    }
+
+    /* --- Misconception Card --- */
+    .card-misconception {
+      border-left-color: var(--card-misconception-border);
+      background: var(--card-misconception-bg);
+    }
+
+    .card-misconception .card-label {
+      color: var(--card-misconception-label);
+    }
+
+    .misconception-quote {
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--text);
+      margin-bottom: 12px;
+      line-height: 1.6;
+    }
+
+    .reveal-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-ui);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--card-misconception-label);
+      cursor: pointer;
+      background: none;
+      border: 1px solid var(--card-misconception-border);
+      border-radius: 6px;
+      padding: 6px 12px;
+      margin-top: 4px;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      transition: background 0.15s ease;
+      user-select: none;
+    }
+
+    .reveal-trigger:hover, .reveal-trigger:focus-visible {
+      background: rgba(184, 134, 11, 0.1);
+      outline: none;
+    }
+
+    .reveal-trigger .reveal-icon {
+      transition: transform 0.2s ease;
+      display: inline-block;
+    }
+
+    .reveal-trigger[aria-expanded="true"] .reveal-icon {
+      transform: rotate(180deg);
+    }
+
+    .reveal-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, opacity 0.3s ease, margin-top 0.3s ease;
+      opacity: 0;
+      margin-top: 0;
+    }
+
+    .reveal-answer.open {
+      max-height: 800px;
+      opacity: 1;
+      margin-top: 14px;
+    }
+
+    .reveal-answer p:last-child { margin-bottom: 0; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-answer { transition: none; }
+    }
+
+    /* --- Comedy Card --- */
+    .card-comedy {
+      border-left-color: var(--card-comedy-border);
+      background: var(--card-comedy-bg);
+    }
+
+    .card-comedy .card-label {
+      color: var(--card-comedy-label);
+    }
+
+    /* --- Takeaway Card --- */
+    .card-takeaway {
+      border-left-color: var(--accent);
+      background: var(--card-takeaway-bg);
+    }
+
+    .card-takeaway .card-label {
+      color: var(--card-takeaway-text);
+    }
+
+    .card-takeaway ul {
+      margin: 0 0 0 1.2em;
+    }
+
+    .card-takeaway li {
+      margin-bottom: 0.5em;
+      font-weight: 500;
+    }
+
+    /* =============================================
+       SCROLL REVEAL
+    ============================================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+
+    /* =============================================
+       CHAPTER NAVIGATION (PREV/NEXT)
+    ============================================= */
+    .chapter-nav {
+      display: flex;
+      gap: 16px;
+      margin-top: 56px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+    }
+
+    .nav-btn {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 16px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.15s ease, background 0.15s ease;
+      min-width: 0;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .nav-btn:hover, .nav-btn:focus-visible {
+      border-color: var(--accent);
+      background: var(--bg);
+      outline: none;
+    }
+
+    .nav-btn.nav-next {
+      text-align: right;
+    }
+
+    .nav-btn.nav-placeholder {
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .nav-direction {
+      font-family: var(--font-ui);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .nav-title {
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.4;
+    }
+
+    /* =============================================
+       HAMBURGER NAVIGATION OVERLAY
+    ============================================= */
+    #nav-overlay {
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      z-index: 500;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      transform: translateX(100%);
+      transition: transform 0.3s ease;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    #nav-overlay.open {
+      transform: translateX(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #nav-overlay { transition: none; }
+    }
+
+    .nav-overlay-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      background: var(--bg);
+      z-index: 10;
+    }
+
+    .nav-overlay-book-title {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .nav-overlay-content {
+      padding: 24px 20px 60px;
+      max-width: var(--content-width);
+      margin: 0 auto;
+    }
+
+    .nav-part-heading {
+      font-family: var(--font-ui);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--secondary);
+      margin: 28px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-part-heading:first-child {
+      margin-top: 4px;
+    }
+
+    .nav-chapter-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .nav-chapter-item a {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      padding: 10px 12px;
+      text-decoration: none;
+      color: var(--text);
+      border-radius: 8px;
+      transition: background 0.15s ease;
+      line-height: 1.4;
+    }
+
+    .nav-chapter-item a:hover {
+      background: var(--border);
+    }
+
+    .nav-chapter-item.current a {
+      background: rgba(196, 30, 58, 0.08);
+    }
+
+    .nav-ch-num {
+      font-family: var(--font-ui);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      min-width: 24px;
+      flex-shrink: 0;
+    }
+
+    .nav-ch-title {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      line-height: 1.4;
+    }
+
+    .nav-chapter-item.current .nav-ch-num {
+      color: var(--accent);
+    }
+
+    .current-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+      margin-left: auto;
+      flex-shrink: 0;
+      align-self: center;
+    }
+
+    /* =============================================
+       UTILITY
+    ============================================= */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* =============================================
+       FOOTER
+    ============================================= */
+    .site-footer {
+      text-align: center;
+      padding: 24px 20px;
+      font-family: var(--font-ui);
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      margin-top: 20px;
+    }
+
+    .site-footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* =============================================
+       RESPONSIVE TWEAKS
+    ============================================= */
+    @media (max-width: 360px) {
+      :root { font-size: 16px; }
+      .chapter-title { font-size: 1.6rem; }
+    }
+
+    @media (min-width: 768px) {
+      .chapter-title { font-size: 2.8rem; }
+      .nav-overlay-content { padding: 32px 40px 80px; }
+    }
+
+    /* =============================================
+       OBSERVATION JOURNAL CARD
+    ============================================= */
+    .card-journal {
+      background: #f0ede8;
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 24px;
+      margin: 40px 0 24px;
+    }
+
+    [data-theme="dark"] .card-journal {
+      background: #2a2520;
+    }
+
+    .card-journal .journal-heading {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .card-journal .journal-subtext {
+      font-family: var(--font-ui);
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+
+    .journal-textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: var(--text);
+      background: var(--card-bg);
+      resize: vertical;
+      transition: border-color 0.15s ease, background 0.15s ease;
+      display: block;
+    }
+
+    .journal-textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .journal-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .journal-save-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 18px;
+      font-family: var(--font-ui);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      transition: opacity 0.15s ease;
+    }
+
+    .journal-save-btn:hover {
+      opacity: 0.88;
+    }
+
+    .journal-save-feedback {
+      font-family: var(--font-ui);
+      font-size: 13px;
+      color: var(--card-try-label);
+      display: none;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .journal-save-feedback.visible {
+      display: flex;
+    }
+
+    .journal-prefill-note {
+      font-family: var(--font-ui);
+      font-size: 12px;
+      color: var(--muted);
+      font-style: italic;
+      display: none;
+    }
+
+    .journal-prefill-note.visible {
+      display: block;
+    }
+
+    .journal-count {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-family: var(--font-ui);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* =============================================
+       SHARE BUTTON
+    ============================================= */
+    .share-row {
+      display: flex;
+      justify-content: flex-end;
+      margin: 0 0 8px;
+    }
+
+    .share-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-family: var(--font-ui);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+    }
+
+    .share-btn:hover, .share-btn:focus-visible {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(196,30,58,0.04);
+      outline: none;
+    }
+
+    .share-btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .share-feedback {
+      font-family: var(--font-ui);
+      font-size: 12px;
+      color: var(--card-try-label);
+      margin-left: 8px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .share-feedback.visible {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Progress Bar -->
+  <div id="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Reading progress"></div>
+
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="header-title">
+      <span class="chapter-label">Ch 21</span>The AI that writes better ads than most humans.
+    </div>
+    <div class="header-controls">
+      <!-- Dark mode toggle -->
+      <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <!-- Sun icon (shown in dark mode) -->
+        <svg id="icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none" aria-hidden="true">
+          <circle cx="12" cy="12" r="5"/>
+          <line x1="12" y1="1" x2="12" y2="3"/>
+          <line x1="12" y1="21" x2="12" y2="23"/>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+          <line x1="1" y1="12" x2="3" y2="12"/>
+          <line x1="21" y1="12" x2="23" y2="12"/>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+        <!-- Moon icon (shown in light mode) -->
+        <svg id="icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+      <!-- Hamburger -->
+      <button class="icon-btn" id="menu-open" aria-label="Open chapter menu" aria-expanded="false" aria-controls="nav-overlay">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Navigation Overlay -->
+  <nav id="nav-overlay" aria-label="Chapter navigation" aria-hidden="true">
+    <div class="nav-overlay-header">
+      <span class="nav-overlay-book-title">How the World Actually Works</span>
+      <button class="icon-btn" id="menu-close" aria-label="Close chapter menu">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <div class="nav-overlay-content">
+      <h3 class="nav-part-heading">The Upgrade You Didn't Notice</h3>
+<ul class="nav-chapter-list">
+<li class="nav-chapter-item"><a href="ch01.html"><span class="nav-ch-num">1</span><span class="nav-ch-title">Your life is better than a king's. Here's why.</span></a></li>
+<li class="nav-chapter-item"><a href="ch02.html"><span class="nav-ch-num">2</span><span class="nav-ch-title">How a water purifier salesman changed India.</span></a></li>
+<li class="nav-chapter-item"><a href="ch03.html"><span class="nav-ch-num">3</span><span class="nav-ch-title">The ₹1,500 smartphone that connected 750 million people.</span></a></li>
+<li class="nav-chapter-item"><a href="ch04.html"><span class="nav-ch-num">4</span><span class="nav-ch-title">Why your grandmother's chai stall accepts UPI.</span></a></li>
+<li class="nav-chapter-item"><a href="ch05.html"><span class="nav-ch-num">5</span><span class="nav-ch-title">The most important marketing framework fits in one sentence.</span></a></li>
+</ul>
+<h3 class="nav-part-heading">How You Choose (And Why It Feels Like Your Idea)</h3>
+<ul class="nav-chapter-list">
+<li class="nav-chapter-item"><a href="ch06.html"><span class="nav-ch-num">6</span><span class="nav-ch-title">You didn't choose that phone. You were positioned into it.</span></a></li>
+<li class="nav-chapter-item"><a href="ch07.html"><span class="nav-ch-num">7</span><span class="nav-ch-title">The price was never ₹999.</span></a></li>
+<li class="nav-chapter-item"><a href="ch08.html"><span class="nav-ch-num">8</span><span class="nav-ch-title">Why “limited edition” works even when you know it's a trick.</span></a></li>
+<li class="nav-chapter-item"><a href="ch09.html"><span class="nav-ch-num">9</span><span class="nav-ch-title">The rating you trusted was written by someone like you.</span></a></li>
+<li class="nav-chapter-item"><a href="ch10.html"><span class="nav-ch-num">10</span><span class="nav-ch-title">You bought the experience, not the product.</span></a></li>
+</ul>
+<h3 class="nav-part-heading">The System Behind the Screen</h3>
+<ul class="nav-chapter-list">
+<li class="nav-chapter-item"><a href="ch11.html"><span class="nav-ch-num">11</span><span class="nav-ch-title">Someone figured out you'd be hungry at 8 PM.</span></a></li>
+<li class="nav-chapter-item"><a href="ch12.html"><span class="nav-ch-num">12</span><span class="nav-ch-title">The search result that costs ₹14 per click.</span></a></li>
+<li class="nav-chapter-item"><a href="ch13.html"><span class="nav-ch-num">13</span><span class="nav-ch-title">That influencer actually uses the product. Sometimes.</span></a></li>
+<li class="nav-chapter-item"><a href="ch14.html"><span class="nav-ch-num">14</span><span class="nav-ch-title">The email you ignore has the highest ROI in marketing.</span></a></li>
+<li class="nav-chapter-item"><a href="ch15.html"><span class="nav-ch-num">15</span><span class="nav-ch-title">Your feed is a curated store, not a public square.</span></a></li>
+</ul>
+<h3 class="nav-part-heading">The Maths That Makes It Work</h3>
+<ul class="nav-chapter-list">
+<li class="nav-chapter-item"><a href="ch16.html"><span class="nav-ch-num">16</span><span class="nav-ch-title">You are worth ₹8,000 to Netflix. Maybe ₹2,500.</span></a></li>
+<li class="nav-chapter-item"><a href="ch17.html"><span class="nav-ch-num">17</span><span class="nav-ch-title">Why Zomato paid ₹200 to get you to order once.</span></a></li>
+<li class="nav-chapter-item"><a href="ch18.html"><span class="nav-ch-num">18</span><span class="nav-ch-title">The ₹200 discount when you try to cancel is not generosity.</span></a></li>
+<li class="nav-chapter-item"><a href="ch19.html"><span class="nav-ch-num">19</span><span class="nav-ch-title">How a coffee brand knows which channel found you.</span></a></li>
+<li class="nav-chapter-item"><a href="ch20.html"><span class="nav-ch-num">20</span><span class="nav-ch-title">The startup that spent ₹20,000 crore and disappeared.</span></a></li>
+</ul>
+<h3 class="nav-part-heading">The Frontier</h3>
+<ul class="nav-chapter-list">
+<li class="nav-chapter-item current"><a href="ch21.html"><span class="nav-ch-num">21</span><span class="nav-ch-title">The AI that writes better ads than most humans.</span><span class="current-dot" aria-hidden="true"></span></a></li>
+<li class="nav-chapter-item"><a href="ch22.html"><span class="nav-ch-num">22</span><span class="nav-ch-title">Google answered your question. You never clicked.</span></a></li>
+<li class="nav-chapter-item"><a href="ch23.html"><span class="nav-ch-num">23</span><span class="nav-ch-title">Your phone didn't listen. The data was enough.</span></a></li>
+<li class="nav-chapter-item"><a href="ch24.html"><span class="nav-ch-num">24</span><span class="nav-ch-title">The dashboard that shows everything and explains nothing.</span></a></li>
+<li class="nav-chapter-item"><a href="ch25.html"><span class="nav-ch-num">25</span><span class="nav-ch-title">The 3-second rule: why half your experience is decided before you arrive.</span></a></li>
+</ul>
+<h3 class="nav-part-heading">Your Lens</h3>
+<ul class="nav-chapter-list">
+<li class="nav-chapter-item"><a href="ch26.html"><span class="nav-ch-num">26</span><span class="nav-ch-title">How to read your own media diet.</span></a></li>
+<li class="nav-chapter-item"><a href="ch27.html"><span class="nav-ch-num">27</span><span class="nav-ch-title">The 20 things most people get wrong about marketing.</span></a></li>
+<li class="nav-chapter-item"><a href="ch28.html"><span class="nav-ch-num">28</span><span class="nav-ch-title">How to tell good marketing from bad marketing.</span></a></li>
+<li class="nav-chapter-item"><a href="ch29.html"><span class="nav-ch-num">29</span><span class="nav-ch-title">The question that started modern advertising. And hasn't been answered.</span></a></li>
+<li class="nav-chapter-item"><a href="ch30.html"><span class="nav-ch-num">30</span><span class="nav-ch-title">What you see now that you couldn't see before.</span></a></li>
+</ul>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main id="main-content">
+    <!-- Chapter Header -->
+    <header class="chapter-header">
+      <span class="part-label">The Frontier</span>
+      <span class="chapter-number">Chapter 21</span>
+      <h1 class="chapter-title">The AI that writes better ads than most humans.</h1>
+      <p class="chapter-teaser">You spent 20 minutes writing that caption. ChatGPT did it in 4 seconds. And it's better.</p>
+    </header>
+
+    <!-- Chapter Content injected here -->
+    <article class="chapter-content">
+      <p><em>Priya is in the college library at 11 PM, staring at a blank doc: assignment, write a product description for a hypothetical app. She opens ChatGPT, types a rough brief, and six seconds later has three polished options — taglines, tone variations, call to action. On the walk back to the hostel, a Blue Tokai ad appears on Instagram — warm, slightly self-deprecating copy — and she thinks: did a human write that? And then, more unsettling: does it matter?</em></p>
+<p>Here's a number worth sitting with. By some estimates, around 40% of the digital ad copy you encounter today — product descriptions, email subject lines, banner ads, push notifications — was written, in whole or in part, by a language model. Not because humans got lazy. Because AI turned out to be genuinely good at this.</p>
+<p>That's worth unpacking carefully, because it runs against what most people assume.</p>
+
+<div class="card card-reveal reveal"><span class="card-label">The Reveal</span><h2>What AI is actually doing when it writes an ad</h2>
+<p>Language models don't "understand" a brand the way a human copywriter does. They pattern-match. They've been trained on billions of lines of text — including decades of advertising copy, brand guidelines, product launches, and consumer reviews — and when you give them a brief, they produce text that statistically resembles what effective writing in that context looks like.</p>
+<p>That sounds like a limitation. In practice, for a huge category of marketing tasks, it's enough.</p>
+<p>Consider what a copywriter at a mid-size e-commerce company actually spends most of their time on: writing 200 product descriptions for a seasonal sale, generating 12 subject line variants for an A/B test, adapting the same campaign message for Instagram, email, and SMS. These are not tasks that require deep creative insight. They require speed, consistency, and competent execution. AI handles all three at a fraction of the cost.</p>
+<p>Flipkart and Meesho have both experimented with AI-generated product descriptions at scale — and at their catalog sizes (tens of millions of SKUs), human-written copy for every listing was never realistic anyway. The alternative to AI isn't a talented copywriter. It's no copy, or bad copy written by someone who'd rather be doing something else.</p>
+<p>Where it gets interesting is when AI moves up the creative stack. Tools like Midjourney generate visuals. Adobe Firefly edits images from text prompts. Synthesia produces spokesperson videos with AI avatars. The 2023 Cadbury "Shah Rukh Khan" campaign — where small businesses could generate personalised video ads featuring SRK's likeness saying their shop name — was an early indicator of what AI-personalised advertising looks like at scale. Not one ad for millions of people. Millions of slightly different ads, each tuned to feel personal.</p></div>
+
+<div class="card card-reveal reveal"><span class="card-label">The Reveal</span><h2>The authenticity problem nobody has solved yet</h2>
+<p>Here's where it gets philosophically uncomfortable.</p>
+<p>If an AI wrote the ad, an AI optimised the targeting, an AI generated the review summary on the product page, and an AI personalised the email subject line — what exactly is the "authentic brand voice" you're experiencing?</p>
+<p>This isn't a rhetorical question. Brand trust is built on consistency and perceived sincerity. When Amul puts out a topical billboard with a hand-drawn cartoon and a groan-worthy pun, you know a human being thought of that, chuckled at it, and cleared it. That humanness is part of the message. When an AI generates 10,000 variants of an email subject line and the winning one says "Priya, we saved this for you ❤️" — nobody thought of that for Priya specifically. The system produced a token sequence that maximised predicted open rates for her segment.</p>
+<p>Does that make it fake? Not necessarily. A human copywriter writing for a mass audience is also writing for a statistical person, not you specifically. The question isn't whether it was written by a human — it's whether what it communicates is true. A well-written AI ad for a genuinely good product is more ethical than a beautifully crafted human ad for a harmful one.</p>
+<p>But the bar is shifting. When AI-generated reviews can be posted at scale, when AI personas leave authentic-seeming comments, when the entire customer journey from discovery to social proof can be synthetically produced — the infrastructure of trust that marketing depends on starts to wobble. This is the real frontier, not whether AI can write a decent tagline (it can).</p>
+<p>The brands navigating this well are doing something counterintuitive: they're leaning harder into their human distinctiveness. Amul's hand-drawn style. The Zomato social media voice that is clearly a slightly unhinged person. The founders who show their face. These aren't just aesthetic choices — they're trust signals in an environment where everything else can be generated.</p></div>
+
+<div class="card card-reveal reveal"><span class="card-label">The Reveal</span><h2>AI amplifies the good and the bad</h2>
+<p>One more thing worth saying plainly: AI doesn't replace human creativity. It amplifies it. A skilled copywriter who learns to use AI tools well can produce in one hour what previously took a week — which means more time for the ideas that actually require a human: strategy, cultural sensitivity, the creative leap that no pattern-match can produce.</p>
+<p>But amplification is neutral. AI amplifies good creative directors and bad ones equally. It makes it easier to flood the internet with mediocre content at scale, and it makes it easier for a talented solo creator to punch above their weight. Which future you get depends less on the technology and more on the people and incentives around it.</p>
+<p>The Blue Tokai ad Priya saw? Maybe AI wrote the first draft. Maybe a human rewrote it entirely. Maybe the human just edited three AI variants and chose the best one. The more interesting question is: was it true? Did it reflect something real about the brand? Did it make you want to try the coffee?</p>
+<p>If yes — the process that produced it matters less than you think.</p></div>
+
+<div class="card card-try reveal"><span class="card-label">Try This</span><p>Ask ChatGPT to write an ad for your favourite brand. Give it the brand name, the product, and one sentence about who the customer is. Then find a real ad that brand has run recently. Put them side by side. Can you tell which is which? What's different — and what does that difference tell you about what "authentic" means in marketing?</p></div>
+
+<div class="card card-misconception reveal"><span class="card-label">What Most People Get Wrong</span><div class="misconception-quote"><strong>"AI-generated content is always lower quality than human-written content."</strong></div><button class="reveal-trigger" aria-expanded="false" aria-controls="misconception-answer-1">See why this is wrong&nbsp;<span class="reveal-icon" aria-hidden="true">&#9660;</span></button><div class="reveal-answer" id="misconception-answer-1"><p>Sometimes true, often false, and increasingly beside the point. For high-stakes creative work — a campaign that defines a brand, a piece of content meant to change minds — a skilled human copywriter still has the edge. But for the vast majority of marketing content (product descriptions, email variants, social captions, ad copy), AI produces work that is indistinguishable from average human output, faster, and at a fraction of the cost. The real question isn't "human vs. AI" — it's "what level of craft does this task actually require?" Most marketing tasks require less than you think. The ones that require more are exactly where human skill still earns its premium.</p></div></div>
+
+<div class="card card-takeaway reveal"><span class="card-label">Takeaway</span><p class="takeaway-text">AI didn't replace human creativity in marketing — it raised the floor, which means the ceiling now only matters if you can actually reach it.</p></div>
+    </article>
+
+    <!-- Observation Journal -->
+    <div class="card-journal reveal"><h2 class="journal-heading">What did you notice?</h2><p class="journal-subtext">After reading this chapter, write one thing you observed in your own life. Your entries are saved on this device.</p><p class="journal-prefill-note" id="journal-prefill-note">Previously saved</p><textarea id="journal-textarea" class="journal-textarea" rows="3" placeholder="Write your observation here…" data-key="journal-ch21" aria-label="Observation journal"></textarea><div class="journal-actions"><button id="journal-save-btn" class="journal-save-btn"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>Save</button><span id="journal-save-feedback" class="journal-save-feedback"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Saved</span></div><div class="journal-count" id="journal-count"></div></div><div class="share-row"><button id="share-btn" class="share-btn" aria-label="Share this chapter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>Share this chapter</button><span id="share-feedback" class="share-feedback"></span></div>
+
+    <!-- Prev / Next Navigation -->
+    <nav class="chapter-nav" aria-label="Previous and next chapters">
+      <a href="ch20.html" class="nav-btn nav-prev"><span class="nav-direction">&#8592; Previous</span><span class="nav-title">The startup that spent ₹20,000 crore and disappeared.</span></a>
+      <a href="ch22.html" class="nav-btn nav-next"><span class="nav-direction">Next &#8594;</span><span class="nav-title">Google answered your question. You never clicked.</span></a>
+    </nav>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <em>How the World Actually Works</em> &mdash; Prof. Karthikeyan Balakumar, IIM Sirmaur &mdash; Free for students
+  </footer>
+
+  <script>
+    /* =============================================
+       PROGRESS BAR
+    ============================================= */
+    (function() {
+      const bar = document.getElementById('progress-bar');
+      function updateProgress() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+        bar.style.width = pct + '%';
+        bar.setAttribute('aria-valuenow', Math.round(pct));
+      }
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      updateProgress();
+    })();
+
+    /* =============================================
+       DARK MODE
+    ============================================= */
+    (function() {
+      const html = document.documentElement;
+      const btn  = document.getElementById('theme-toggle');
+      const sun  = document.getElementById('icon-sun');
+      const moon = document.getElementById('icon-moon');
+
+      function applyTheme(theme) {
+        html.setAttribute('data-theme', theme);
+        if (theme === 'dark') {
+          sun.style.display  = 'block';
+          moon.style.display = 'none';
+          btn.setAttribute('aria-label', 'Switch to light mode');
+        } else {
+          sun.style.display  = 'none';
+          moon.style.display = 'block';
+          btn.setAttribute('aria-label', 'Switch to dark mode');
+        }
+      }
+
+      // Load saved preference, fall back to system preference
+      const saved  = localStorage.getItem('theme');
+      const system = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      applyTheme(saved || system);
+
+      btn.addEventListener('click', function() {
+        const current = html.getAttribute('data-theme');
+        const next    = current === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+        localStorage.setItem('theme', next);
+      });
+
+      // Follow system changes if user hasn't manually set
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(e) {
+        if (!localStorage.getItem('theme')) {
+          applyTheme(e.matches ? 'dark' : 'light');
+        }
+      });
+    })();
+
+    /* =============================================
+       HAMBURGER MENU
+    ============================================= */
+    (function() {
+      const overlay   = document.getElementById('nav-overlay');
+      const openBtn   = document.getElementById('menu-open');
+      const closeBtn  = document.getElementById('menu-close');
+      let   lastFocus = null;
+
+      function openMenu() {
+        lastFocus = document.activeElement;
+        overlay.classList.add('open');
+        overlay.setAttribute('aria-hidden', 'false');
+        openBtn.setAttribute('aria-expanded', 'true');
+        document.body.style.overflow = 'hidden';
+        // Focus the close button
+        setTimeout(function() { closeBtn.focus(); }, 50);
+        // Trap focus
+        document.addEventListener('keydown', trapFocus);
+      }
+
+      function closeMenu() {
+        overlay.classList.remove('open');
+        overlay.setAttribute('aria-hidden', 'true');
+        openBtn.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+        document.removeEventListener('keydown', trapFocus);
+        if (lastFocus) { lastFocus.focus(); }
+      }
+
+      function trapFocus(e) {
+        if (e.key === 'Escape') { closeMenu(); return; }
+        if (e.key !== 'Tab') return;
+        const focusable = overlay.querySelectorAll(
+          'button, a[href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+        );
+        const first = focusable[0];
+        const last  = focusable[focusable.length - 1];
+        if (e.shiftKey) {
+          if (document.activeElement === first) { e.preventDefault(); last.focus(); }
+        } else {
+          if (document.activeElement === last)  { e.preventDefault(); first.focus(); }
+        }
+      }
+
+      openBtn.addEventListener('click', openMenu);
+      closeBtn.addEventListener('click', closeMenu);
+
+      // Close on backdrop click (clicking overlay bg outside content)
+      overlay.addEventListener('click', function(e) {
+        if (e.target === overlay) closeMenu();
+      });
+    })();
+
+    /* =============================================
+       MISCONCEPTION REVEAL
+    ============================================= */
+    (function() {
+      document.querySelectorAll('.reveal-trigger').forEach(function(trigger) {
+        const answerId = trigger.getAttribute('aria-controls');
+        const answer   = answerId ? document.getElementById(answerId) : trigger.nextElementSibling;
+
+        if (!answer) return;
+
+        trigger.addEventListener('click', function() {
+          const isOpen = answer.classList.contains('open');
+          answer.classList.toggle('open', !isOpen);
+          trigger.setAttribute('aria-expanded', String(!isOpen));
+          if (!isOpen) {
+            // Announce to screen readers
+            answer.removeAttribute('hidden');
+          }
+        });
+      });
+    })();
+
+    /* =============================================
+       OBSERVATION JOURNAL
+    ============================================= */
+    (function() {
+      var textarea     = document.getElementById('journal-textarea');
+      var saveBtn      = document.getElementById('journal-save-btn');
+      var feedback     = document.getElementById('journal-save-feedback');
+      var prefillNote  = document.getElementById('journal-prefill-note');
+      var countEl      = document.getElementById('journal-count');
+      var storageKey   = textarea ? textarea.getAttribute('data-key') : null;
+
+      if (!textarea || !saveBtn || !storageKey) return;
+
+      // Count total journal entries across all 30 chapters
+      function countEntries() {
+        var count = 0;
+        for (var i = 1; i <= 30; i++) {
+          var k = 'journal-ch' + String(i).padStart(2, '0');
+          if (localStorage.getItem(k)) count++;
+        }
+        return count;
+      }
+
+      function updateCount() {
+        if (countEl) {
+          countEl.textContent = "You've written " + countEntries() + "/30 entries";
+        }
+      }
+
+      // Pre-fill if saved entry exists
+      var saved = localStorage.getItem(storageKey);
+      if (saved) {
+        textarea.value = saved;
+        if (prefillNote) { prefillNote.classList.add('visible'); }
+      }
+      updateCount();
+
+      // Save on button click
+      saveBtn.addEventListener('click', function() {
+        var val = textarea.value.trim();
+        if (!val) return;
+        localStorage.setItem(storageKey, val);
+        if (feedback) {
+          feedback.classList.add('visible');
+          setTimeout(function() { feedback.classList.remove('visible'); }, 2500);
+        }
+        if (prefillNote) { prefillNote.classList.add('visible'); }
+        updateCount();
+      });
+    })();
+
+    /* =============================================
+       SHARE BUTTON
+    ============================================= */
+    (function() {
+      var shareBtn      = document.getElementById('share-btn');
+      var shareFeedback = document.getElementById('share-feedback');
+      if (!shareBtn) return;
+
+      shareBtn.addEventListener('click', function() {
+        var url   = window.location.href;
+        var title = document.title;
+
+        function showFeedback(msg) {
+          if (shareFeedback) {
+            shareFeedback.textContent = msg;
+            shareFeedback.classList.add('visible');
+            setTimeout(function() { shareFeedback.classList.remove('visible'); }, 2500);
+          }
+        }
+
+        if (navigator.share) {
+          navigator.share({ title: title, url: url }).catch(function() {});
+        } else if (navigator.clipboard) {
+          navigator.clipboard.writeText(url).then(function() {
+            showFeedback('Link copied!');
+          }).catch(function() {
+            showFeedback('Could not copy');
+          });
+        } else {
+          // Fallback: execCommand
+          var temp = document.createElement('input');
+          temp.value = url;
+          document.body.appendChild(temp);
+          temp.select();
+          try {
+            document.execCommand('copy');
+            showFeedback('Link copied!');
+          } catch(e) {
+            showFeedback('Copy the URL manually');
+          }
+          document.body.removeChild(temp);
+        }
+      });
+    })();
+
+    /* =============================================
+       SCROLL REVEAL — IntersectionObserver
+    ============================================= */
+    (function() {
+      // Respect reduced motion
+      var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReduced) {
+        document.querySelectorAll('.reveal').forEach(function(el) {
+          el.classList.add('visible');
+        });
+        return;
+      }
+
+      if (!('IntersectionObserver' in window)) {
+        // Fallback: make all visible
+        document.querySelectorAll('.reveal').forEach(function(el) {
+          el.classList.add('visible');
+        });
+        return;
+      }
+
+      var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.1,
+        rootMargin: '0px 0px -40px 0px'
+      });
+
+      document.querySelectorAll('.reveal').forEach(function(el) {
+        observer.observe(el);
+      });
+    })();
+  </script>
+
+</body>
+</html>
